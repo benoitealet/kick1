@@ -432,9 +432,9 @@ const PUB=location.hostname=='benoitealet.github.io',seen=new Set(),wait=[];
 function ev(path,title){if(!PUB||seen.has(path))return;seen.add(path);const e={path,title,event:true};window.goatcounter?.count?window.goatcounter.count(e):wait.push(e)}
 if(PUB){$('stats').hidden=false;window.goatcounter={path:'/kick1/'};const c=document.createElement('script');c.async=true;c.dataset.goatcounter='https://benoitealet.goatcounter.com/count';c.src='https://gc.zgo.at/count.js';c.onload=()=>wait.splice(0).forEach(e=>window.goatcounter?.count?.(e));document.body.append(c)}
 const PK=['bpm','drive','tail','bass','late','saw'];
-const S={g:'hard',p:{...G.hard.p},lock:false,mute:{},pat:null,mel:null,mels:{},keep:false,fx:[...G.hard.fx],fe:2,on:false,secret:false,duel:null,score:[0,0,0]};
+const S={g:'techno',p:{...G.techno.p},lock:false,mute:{},pat:null,mel:null,mels:{},keep:false,fx:Array(8).fill(0),fe:2,on:false,secret:false,duel:null,score:[0,0,0]};
 const pats=g=>({kick:[...K4],bass:[...G[g].bs],hat:[...G[g].hs],clap:[...G[g].cs]});
-S.pat=pats('hard');S.mel=orig('hard');
+S.pat=pats('techno');S.mel=orig('techno');
 let bar=0,past=[];
 
 /* ---------- son ---------- */
