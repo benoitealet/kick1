@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dis-moi ton kick</title>
-<meta name="claude:search" content="Appli musicale interactive en français pour entendre et expliquer les différences entre techno, trance, jumpstyle, hardstyle, happy hardcore, hardtek, gabber, frenchcore, zaag et terrorcore. On lance une boucle, on tord le tempo, la saturation, la longueur du kick, la basse, son retard et le grain de scie, on modifie un séquenceur 16 pas, on ajoute au kick une octave ou des rafales, on dessine sa mélodie ou on la tire au hasard, on partage son réglage par un lien ou un code, on compare des duels et on joue à un quiz à l'oreille. Grands aplats de couleur par genre, danseur animé, forme d'onde. Boîte à rythmes, blind test EDM.">
+<meta name="claude:search" content="Appli musicale interactive en français pour entendre et expliquer les différences entre techno, trance, jumpstyle, hardstyle, happy hardcore, hardtek, gabber, frenchcore, zaag et terrorcore. On lance une boucle, on tord le tempo, la saturation, la longueur du kick, la basse, son retard et le grain de scie, on modifie un séquenceur 16 pas, on ajoute au kick une octave ou des rafales, on dessine sa mélodie ou on la tire au hasard, on partage son réglage par un lien ou un code, on compare des duels et on joue à un quiz à l'oreille. Grands aplats de couleur par genre, danseur animé sous des spots de couleur, forme d'onde. Boîte à rythmes, blind test EDM.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Écoute, tords et compare dix styles et leurs variantes, de la techno au terrorcore.">
 <meta property="og:title" content="Dis-moi ton kick">
@@ -520,10 +520,21 @@ const HEAD={techno:'<path d="M-24-4a24 24 0 0 1 48 0l-4-7h-40z" fill="#161616"/>
  tek:'<path d="M-22-6l-10 34M-17 0l-6 36M-11 2l-3 32M-2-22l-22 14" stroke="#4a2f1a" stroke-width="8"/><path d="M-24-4a24 24 0 0 1 46-6z" fill="#4a2f1a"/><path d="M8-2v6M18-2v6" stroke="#161616" stroke-width="4"/>',
  terror:'<path d="M-29 24q-6-54 30-54 22 0 26 18l-14 0q-16 2-14 36z" fill="#161616"/><circle cx="9" cy="0" r="5" fill="#161616"/><circle cx="20" cy="0" r="4" fill="#161616"/><path d="M6 13h15M10 10v6M15 10v6" stroke="#161616" stroke-width="2.5"/>',
  zaag:'<path d="M-20 2a22 24 0 0 0 42 6v8a21 18 0 0 1-38 4z" fill="#6b3a1c"/><path d="M-4-26a26 26 0 0 0-6 26" stroke="#161616" stroke-width="6"/><circle cx="-6" cy="2" r="11" fill="#ffd21f"/><path d="M8-5v6M18-5v6" stroke="#161616" stroke-width="4"/>'};
-const spk=x=>`<g transform="translate(${x} 96)"><path d="M0 0h92v244h-92z" fill="#171717"/><path d="M80 0h12v244h-12z" fill="#000"/><circle cx="42" cy="46" r="26" fill="#3a3a38"/><circle cx="42" cy="46" r="10" fill="#171717"/><g class="cone" transform="translate(42 160)"><circle r="36" fill="#4a4a47"/><circle r="27" fill="#2a2a28"/><circle r="12" fill="var(--g)"/></g></g>`;
-$('dance').innerHTML=spk(4)+spk(324)+'<path d="M0 340h420v20h-420z" fill="#171717"/><g id="body" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>';
+const spk=x=>`<g transform="translate(${x} 96)"><path d="M0 0h92v244h-92z" fill="#1b1b1e" stroke="#5b5b63" stroke-width="1.5"/><path d="M80 0h12v244h-12z" fill="#000"/><circle cx="42" cy="46" r="26" fill="#3a3a38"/><circle cx="42" cy="46" r="10" fill="#171717"/><g class="cone" transform="translate(42 160)"><circle r="36" fill="#4a4a47"/><circle r="27" fill="#2a2a28"/><circle r="12" fill="var(--g)"/></g></g>`;
+// quatre projecteurs : [position, point visé] ; couleurs par style
+const LAMP=[[62,176],[160,200],[260,220],[358,244]];
+const LIT={techno:['#ff3b30','#ffffff','#ffffff','#ff3b30'],trance:['#35d6ff','#b05cff','#ff6ad5','#ffffff'],jump:['#ffd21f','#3b7bff','#ff4fa0','#ffd21f'],hard:['#ff8a1f','#ff3d6e','#38c8ff','#ffc83d'],happy:['#ff5fa8','#ffe14a','#4fe0d0','#ff8f3d'],tek:['#a6e04b','#ff9d2e','#a6e04b','#45d0c0'],gabber:['#ff4757','#ffffff','#3fe0d0','#ff4757'],french:['#4b9dff','#ffffff','#ff4d4d','#4b9dff'],zaag:['#ff6fd0','#ffd21f','#ff6fd0','#7ad7ff'],terror:['#a270ff','#ff2f3f','#a270ff','#d9ffe0']};
+$('dance').innerHTML='<defs>'+LAMP.map((_,i)=>`<linearGradient id="gl${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s${i})" stop-opacity=".85"/><stop offset="1" style="stop-color:var(--s${i})" stop-opacity=".12"/></linearGradient>`).join('')+'</defs><path d="M0 340v-326q0-14 14-14h392q14 0 14 14v326z" style="fill:color-mix(in srgb,var(--g) 16%,#0e0e12)"/><g id="beams">'+LAMP.map((_,i)=>`<path d="M-5 0h10l38 350h-86z" fill="url(#gl${i})"/>`).join('')+'</g><path d="M18 9h384" stroke="#55555c" stroke-width="5"/><g id="lamps">'+LAMP.map((_,i)=>`<g><path d="M-9-6h18l4 20h-26z" fill="#2c2c31" stroke="#77777f" stroke-width="1.5"/><path d="M-11 14h22" style="stroke:var(--s${i})" stroke-width="4"/></g>`).join('')+'</g>'+spk(4)+spk(324)+'<path d="M0 340h420v20h-420z" fill="#171717"/><g id="pools">'+LAMP.map((_,i)=>`<ellipse cy="345" rx="46" ry="5" style="fill:var(--s${i})" opacity=".5"/>`).join('')+'</g><g id="body" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>';
 const cones=document.querySelectorAll('.cone');
-let bump=0;
+let bump=0,litKey='';
+const kids=i=>[...$(i).children],BM=kids('beams'),LM=kids('lamps'),PO=kids('pools');
+// balayage lent et couleurs qui tournent toutes les deux mesures au plus : aucun flash, même à 300 BPM
+function light(b){
+ const pal=S.secret?['#fff','#fff','#fff','#fff']:LIT[par(S.g)],n=still?0:Math.floor(b/8),key=pal.join()+n%4,sp=S.p.bpm>190?.5:1;
+ if(key!=litKey){litKey=key;LAMP.forEach((_,i)=>$('dance').style.setProperty('--s'+i,pal[(i+n)%4]))}
+ LAMP.forEach(([x,to],i)=>{const f=to+34*Math.sin(b*Math.PI/4*sp+i*1.7),an=-Math.atan2(f-x,331)*180/Math.PI,o=S.on?.62+.12*bump:.42;
+  BM[i].setAttribute('transform',`translate(${x} 14) rotate(${an.toFixed(2)})`);BM[i].setAttribute('opacity',o.toFixed(2));
+  LM[i].setAttribute('transform',`translate(${x} 12) rotate(${an.toFixed(2)})`);PO[i].setAttribute('cx',f.toFixed(1))})}
 function pose(b){ // b : position en temps
  const g=S.secret?'techno':par(S.g),F=MV[g],c=S.secret?{top:'#161616',leg:'#161616',shoe:'#161616',skin:'#161616',st:'#161616'}:SK[g];
  const h=((b*2)%4+4)%4,i=Math.floor(h),u=h-i,e=u*u*(3-2*u),a=F[i],z=F[(i+1)%4],q=a.map((v,j)=>v+(z[j]-v)*e);
@@ -537,7 +548,10 @@ function pose(b){ // b : position en temps
  const shoe=f=>`<path d="M${(f[0]-8).toFixed(1)} ${(f[1]+4).toFixed(1)}h22" stroke="#171717" stroke-width="18"/><path d="M${(f[0]-8).toFixed(1)} ${(f[1]+3).toFixed(1)}h22" stroke="${c.shoe}" stroke-width="12"/>`;
  const arm=A=>ln(A,c.top,17)+(c.st=='#fff'?ln(A,'#fff',3):'')+`<circle cx="${A[2][0].toFixed(1)}" cy="${A[2][1].toFixed(1)}" r="10" fill="${c.skin}"/>`;
  const leg=A=>ln(A,c.leg,24)+ln(A,c.st,4)+shoe(A[2]);
- $('body').innerHTML=arm(AL)+leg(L)+leg(R)+ln([hip,sh],c.top,46)+ln([pt(hip,180-q[0],84),neck],c.skin,15)+arm(AR)
+ light(b);
+ // contours éclairés : le spot de gauche accroche à gauche, celui de droite à droite
+ const rim=(dx,col)=>`<g transform="translate(${dx} -1.5)" style="stroke:${col}">`+[[AL,19],[L,26],[R,26],[[hip,sh],48],[AR,19]].map(([A,w])=>`<path d="${d(A)}" stroke-width="${w}"/>`).join('')+`<circle cx="${hd[0].toFixed(1)}" cy="${hd[1].toFixed(1)}" r="24" stroke-width="4"/></g>`;
+ $('body').innerHTML=rim(-3.5,'var(--s0)')+rim(3.5,'var(--s3)')+arm(AL)+leg(L)+leg(R)+ln([hip,sh],c.top,46)+ln([pt(hip,180-q[0],84),neck],c.skin,15)+arm(AR)
   +`<g transform="translate(${hd[0].toFixed(1)} ${hd[1].toFixed(1)}) rotate(${(q[0]*1.4).toFixed(1)})"><circle r="24" fill="${c.skin}"/>${S.secret?'<text y="10" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">?</text>':HEAD[g]}</g>`;
 }
 function frame(){
