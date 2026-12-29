@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Dis-moi ton kick</title>
-<meta name="claude:search" content="Appli musicale interactive en français pour entendre et expliquer les différences entre techno, jumpstyle, hardstyle, happy hardcore, hardtek, gabber, frenchcore, zaag et terrorcore. On lance une boucle, on tord le tempo, la saturation, la longueur du kick, la basse, son retard et le grain de scie, on modifie un séquenceur 16 pas, on ajoute au kick une octave ou des rafales, on dessine sa mélodie ou on la tire au hasard, on exporte et importe son réglage par un code, on compare des duels et on joue à un quiz à l'oreille. Grands aplats de couleur par genre, danseur animé, forme d'onde. Boîte à rythmes, blind test EDM.">
+<meta name="claude:search" content="Appli musicale interactive en français pour entendre et expliquer les différences entre techno, jumpstyle, hardstyle, happy hardcore, hardtek, gabber, frenchcore, zaag et terrorcore. On lance une boucle, on tord le tempo, la saturation, la longueur du kick, la basse, son retard et le grain de scie, on modifie un séquenceur 16 pas, on ajoute au kick une octave ou des rafales, on dessine sa mélodie ou on la tire au hasard, on partage son réglage par un lien ou un code, on compare des duels et on joue à un quiz à l'oreille. Grands aplats de couleur par genre, danseur animé, forme d'onde. Boîte à rythmes, blind test EDM.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Écoute, tords et compare neuf styles, de la techno au terrorcore.">
+<meta property="og:title" content="Dis-moi ton kick">
+<meta property="og:description" content="Écoute, tords et compare neuf styles, de la techno au terrorcore.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://benoitealet.github.io/kick1/">
+<meta property="og:image" content="https://benoitealet.github.io/kick1/apercu.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
 /* Une couleur par genre, du béton froid à la flamme bleue : plus c'est rapide, plus ça chauffe */
@@ -52,7 +59,7 @@ h1{font-size:clamp(24px,3.4vw,34px)}
 </style>
 <main>
 <section class="band" style="padding-bottom:0"><div class="in">
-<header><h1>Dis-moi ton kick</h1><p>Choisis un style, lance le son, puis change de style sans couper.</p></header>
+<header><h1>Dis-moi ton kick</h1><p id="hello" role="status">Choisis un style, lance le son, puis change de style sans couper.</p></header>
 <div id="pads" role="group" aria-label="Style"></div>
 <div class="stage">
 <svg id="dance" viewBox="0 0 420 360" role="img" aria-label="Un danseur entre deux enceintes, qui bouge selon le style"></svg>
@@ -135,11 +142,13 @@ select{font:inherit;font-size:16px;font-weight:650;color:var(--on);background:#3
 <style>
 #share{margin-top:44px;display:grid;gap:12px}#share h3{font-size:clamp(22px,2.8vw,30px)}
 #code{width:100%;height:92px;resize:vertical;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--on);background:#262625;border:2px solid #5a5a57;border-radius:6px;padding:10px 12px;overflow-wrap:anywhere}
-#code::placeholder{color:#a5a49e}#msg{min-height:1.5em;font-weight:650}#share .tools{margin:0;gap:8px 10px}
+#code::placeholder{color:#a5a49e}#msg{min-height:1.5em;font-weight:650}#share .tools{margin:0;gap:8px 10px}#link{background:var(--g);color:#131313;border-color:var(--g);font-weight:850}
 </style>
 <div id="share">
 <h3>Garde ou partage ton son</h3>
-<p><label for="code">Le code contient le style, les réglages, le séquenceur et la mélodie. Pour en charger un, colle-le ici puis importe.</label></p>
+<p>Le lien ouvre la page avec ton son déjà chargé : style, réglages, séquenceur et mélodie.</p>
+<div class="tools"><button id="link">Partager le lien</button></div>
+<p><label for="code">Tu peux aussi passer par un code : exporte le tien, ou colle ici un code ou un lien reçu puis importe.</label></p>
 <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="KICK1.…"></textarea>
 <div class="tools"><button id="exp">Exporter et copier</button><button id="imp">Importer</button></div>
 <p id="msg" role="status"></p>
@@ -553,9 +562,21 @@ $('keep').onchange=e=>{S.keep=e.target.checked};
 $('exp').onclick=async()=>{const c=$('code');c.value=pack(S);
  try{await navigator.clipboard.writeText(c.value);$('msg').textContent='Code copié. Colle-le où tu veux.'}
  catch{c.focus();c.select();$('msg').textContent='Code prêt et sélectionné : copie-le à la main.'}};
+// adresse publique du site : les liens y mènent toujours, même créés depuis une copie de la page
+const SITE='https://benoitealet.github.io/kick1/';
+$('link').onclick=async()=>{const url=SITE+'#'+pack(S),n=G[S.g].n.toLowerCase();
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Dis-moi ton kick',text:'Écoute mon '+n+' à '+S.p.bpm+' BPM',url});$('msg').textContent='Lien partagé.';return}catch(e){if(e.name=='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);$('msg').textContent='Lien copié. Envoie-le à qui tu veux.'}
+ catch{const c=$('code');c.value=url;c.focus();c.select();$('msg').textContent='Lien prêt et sélectionné : copie-le à la main.'}};
+function apply(d){load(d.g);S.v=d.v;S.p=d.p;S.pat=d.pat;S.mute=d.mute;S.fx=d.fx;S.fe=d.fe;S.mel=d.mel;S.mels[d.g]=d.mel;S.lock=false;bar=0;changed();ui()}
 $('imp').onclick=()=>{const t=$('code').value,d=unpack(t);
- if(!d){$('msg').textContent=t.trim()?'Ce code est incomplet ou abîmé. Rien n\'a changé : recopie-le en entier, à partir de « KICK1. ».':'Colle d\'abord un code dans le cadre.';return}
- load(d.g);S.v=d.v;S.p=d.p;S.pat=d.pat;S.mute=d.mute;S.fx=d.fx;S.fe=d.fe;S.mel=d.mel;S.mels[d.g]=d.mel;S.lock=false;bar=0;changed();start();$('msg').textContent='Importé : '+G[d.g].n.toLowerCase()+', '+d.p.bpm+' BPM.'};
+ if(!d){$('msg').textContent=t.trim()?'Ce code est incomplet ou abîmé. Rien n\'a changé : recopie-le en entier, à partir de « KICK1. ».':'Colle d\'abord un code ou un lien dans le cadre.';return}
+ apply(d);start();$('msg').textContent='Importé : '+G[d.g].n.toLowerCase()+', '+d.p.bpm+' BPM.'};
+// son reçu par lien ; le navigateur interdit de lancer le son sans clic, on invite donc à le faire
+function fromLink(){const h=location.hash;if(!h.startsWith('#KICK1.'))return;const d=unpack(h);
+ if(!d){$('hello').textContent='Le lien reçu est incomplet : demande à ce qu\'on te le renvoie. En attendant, tout le reste marche.';return}
+ endQuiz();apply(d);$('hello').textContent='On t\'a envoyé un son : '+G[d.g].n.toLowerCase()+' à '+d.p.bpm+' BPM. '+(S.on?'Il joue déjà.':'Lance-le !')}
+addEventListener('hashchange',fromLink);
 const FX=['–','Oct','¼','⅛'],FL=['aucun','octave au-dessus','rafale au quart de temps','rafale au huitième de temps'];
 function ui(){
  roll();$('fe').value=S.fe;document.querySelectorAll('[data-f]').forEach((b,i)=>{const v=S.secret?0:S.fx[i];b.textContent=FX[v];b.classList.toggle('on',v>0);b.setAttribute('aria-label',`Temps ${(i>>1)+1}, ${i%2?'seconde':'première'} moitié : ${FL[v]}`)});document.querySelector('.fx').style.opacity=S.mute.fx||S.mute.kick?.35:1;
@@ -609,7 +630,7 @@ function answer(a){const g=S.g,ok=a==g,s=S.score;s[1]++;if(ok){s[0]++;s[2]++}els
  $('fb').textContent=(ok?'Oui ! ':`Raté, c'était : ${G[g].n.toLowerCase()}. `)+G[g].clue;$('next').textContent='Manche suivante';ui();wave();showScore()}
 function showScore(){const s=S.score;$('score').textContent=s[0]+' / '+s[1];$('streak').textContent=!s[1]?'Aucune manche jouée':s[2]>1?`${s[2]} bonnes réponses d'affilée`:s[2]?'Série lancée':'Série remise à zéro'}
 
-function boot(d){if(d&&d.p){S.g=d.g;S.v=d.v;S.p={...G[d.g].p,...d.p};S.lock=d.lock;S.pat=d.pat;S.mute=d.mute;S.score=d.score;S.mels=d.mels||{};S.keep=!!d.keep;S.mel=d.mel||orig(d.g);S.fx=d.fx||Array(8).fill(0);S.fe=d.fe||2}setChar();ui();wave();showScore();pose(0)}
+function boot(d){if(d&&d.p){S.g=d.g;S.v=d.v;S.p={...G[d.g].p,...d.p};S.lock=d.lock;S.pat=d.pat;S.mute=d.mute;S.score=d.score;S.mels=d.mels||{};S.keep=!!d.keep;S.mel=d.mel||orig(d.g);S.fx=d.fx||Array(8).fill(0);S.fe=d.fe||2}setChar();ui();wave();showScore();pose(0);if(!(d&&d.p))fromLink()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S.secret?{}:{g:S.g,v:S.v,p:S.p,lock:S.lock,pat:S.pat,mute:S.mute,score:S.score,mel:S.mel,mels:S.mels,keep:S.keep,fx:S.fx,fe:S.fe});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
