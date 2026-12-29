@@ -796,12 +796,22 @@ $('imp').onclick=()=>{const t=$('code').value,d=unpack(t);
  if(!d){$('msg').textContent=t.trim()?'Ce code est incomplet ou abîmé. Rien n\'a changé : recopie-le en entier, à partir de « KICK1. ».':'Colle d\'abord un code ou un lien dans le cadre.';return}
  apply(d);start();$('msg').textContent='Importé : '+G[d.g].n.toLowerCase()+', '+d.p.bpm+' BPM.'};
 // son reçu par lien ; le navigateur interdit de lancer le son sans clic, on invite donc à le faire
+// l'adresse suit le son à chaque modification, sur le site public seulement (dans Claude, l'adresse n'est pas à nous)
+// replaceState : pas d'entrée dans l'historique ; attente de 300 ms car les navigateurs limitent les appels
+const HOME=pack(S);let urlT,mine='';
+try{mine=sessionStorage.getItem('kick1')||''}catch{}
+function syncUrl(){if(!PUB)return;clearTimeout(urlT);urlT=setTimeout(()=>{
+ if(S.secret||S.duel||(location.hash&&!location.hash.startsWith('#KICK1.')))return; // ni blind test, ni duel, ni autre ancre
+ const c=pack(S),h=c==HOME?'':'#'+c;if(h==location.hash)return;
+ try{history.replaceState(null,'',location.pathname+location.search+h);mine=h;sessionStorage.setItem('kick1',h)}catch{}},300)}
 function fromLink(){const h=location.hash;if(!h.startsWith('#KICK1.'))return;const d=unpack(h);
+ if(d&&h==mine){endQuiz();apply(d);return} // simple rechargement : c'est mon propre son, pas un son reçu
  if(!d){$('hello').textContent='Le lien reçu est incomplet : demande à ce qu\'on te le renvoie. En attendant, tout le reste marche.';return}
  ev('son-recu','Son reçu par lien');endQuiz();apply(d);$('hello').textContent='On t\'a envoyé un son : '+G[d.g].n.toLowerCase()+' à '+d.p.bpm+' BPM. '+(S.on?'Il joue déjà.':'Lance-le !')}
 addEventListener('hashchange',fromLink);
 const FX=['–','Oct','¼','⅛'],FL=['aucun','octave au-dessus','rafale au quart de temps','rafale au huitième de temps'];
 function ui(){
+ syncUrl();
  roll();$('fe').value=S.fe;document.querySelectorAll('[data-f]').forEach((b,i)=>{const v=S.secret?0:S.fx[i];b.textContent=FX[v];b.classList.toggle('on',v>0);b.setAttribute('aria-label',`Temps ${(i>>1)+1}, ${i%2?'seconde':'première'} moitié : ${FL[v]}`)});document.querySelector('.fx').style.opacity=S.mute.fx||S.mute.kick?.35:1;
  const D=G[S.g],x=S.secret,w=near(S.p,S.lock||!!S.duel,S.g);
  document.documentElement.style.setProperty('--g',x?'#dcdbd5':D.c);
@@ -844,7 +854,7 @@ $('play').onclick=()=>S.on?pause():start();
 $('reset').onclick=()=>{S.mute={};const k=S.keep;S.keep=false;delete S.mels[S.g];load(S.g);S.keep=k;ui()};
 $('solo').onclick=()=>{S.mute=isSolo()?{}:{bass:1,hat:1,clap:1,mel:1};ui();wave()};
 $('vol').oninput=setVol;
-$('fe').onchange=e=>{S.fe=+e.target.value};
+$('fe').onchange=e=>{S.fe=+e.target.value;syncUrl()};
 $('lock').onchange=e=>{S.lock=e.target.checked;S.p.bpm=S.lock?LOCK:G[S.g].p.bpm;changed();ui()};
 for(const k of PK)$(k).oninput=e=>{S.duel=null;S.p[k]=+e.target.value;if(k=='bpm')S.lock=false;changed();ui()};
 addEventListener('keydown',e=>{if(e.target.closest?.('textarea')||e.target.closest?.('button,input')&&e.key==' '||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==' '){e.preventDefault();S.on?pause():start()}else if(/^[0-9]$/.test(e.key)&&!S.secret)pick(ID[(e.key+9)%10])});
