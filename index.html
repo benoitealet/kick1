@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dis-moi ton kick</title>
-<meta name="claude:search" content="Appli musicale interactive en français pour entendre et expliquer les différences entre house, techno, trance, drum and bass, jumpstyle, hardstyle, happy hardcore, hardtek, gabber, frenchcore, zaag et terrorcore. On lance une boucle, on tord le tempo, la saturation, la longueur du kick, la basse, son retard et le grain de scie, on modifie un séquenceur 16 pas, on ajoute au kick une octave ou des rafales, on dessine sa mélodie ou on la tire au hasard, on partage son réglage par un lien ou un code, on compare des duels et on joue à un quiz à l'oreille. Grands aplats de couleur par genre, un danseur et une danseuse face à face sous des spots de couleur, forme d'onde. Trois artistes à écouter par style. Barre de lecture fixe en haut (lecture, volume, partage). Boîte à rythmes, blind test EDM.">
+<meta name="claude:search" content="Appli musicale interactive en français pour entendre et expliquer les différences entre house, techno, trance, drum and bass, jumpstyle, hardstyle, happy hardcore, hardtek, gabber, frenchcore, zaag et terrorcore. On lance une boucle, on tord le tempo, la saturation, la longueur du kick, la basse, son retard et le grain de scie, on modifie un séquenceur 16 pas, on ajoute au kick une octave ou des rafales, on dessine sa mélodie ou on la tire au hasard, on partage son réglage par un lien ou un code, on compare des duels et on joue à un quiz à l'oreille. Grands aplats de couleur par genre, un danseur et une danseuse face à face sous des spots de couleur, forme d'onde. Trois artistes à écouter par style. Barre fixe en haut : lecture, bouton « Du bruit ! » qui fait sauter le public, volume, partage. Boîte à rythmes, blind test EDM.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Écoute, tords et compare douze styles et leurs variantes, de la techno au terrorcore.">
 <meta property="og:title" content="Dis-moi ton kick">
@@ -37,12 +37,14 @@ input[type=range]::-moz-range-thumb{width:20px;height:36px;border-radius:4px;bac
 <style>
 header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
 h1{font-size:clamp(24px,3.4vw,34px)}
+#why{max-width:92ch;margin:-4px 0 18px;font-size:16px;line-height:1.45;text-wrap:pretty}
 #pads{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 #pads button{text-align:left;padding:10px 12px;line-height:1.2;font-stretch:105%;font-weight:850;font-size:clamp(14px,1.9vw,19px)}
 #pads small{display:block;font-weight:500;font-size:14px;font-stretch:100%}
 #pads button[aria-pressed=true]{background:var(--ink);color:var(--g);border-color:var(--ink)}
 .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(16px,3vw,48px);align-items:end;margin-top:20px}
 #dance rect{cursor:pointer;-webkit-tap-highlight-color:transparent}#dance rect:focus,#dance rect:focus-visible{outline:none;box-shadow:none}#dance.kb rect:focus{stroke:#fff;stroke-width:3;rx:8px}
+#scene p{background:#171717;color:#bdbcb6;font-size:13px;line-height:1.3;text-align:center;padding:0 8px 8px;max-width:none}
 #dance{display:block;width:100%;max-height:440px}
 .say{padding-bottom:20px;display:grid;gap:14px}
 #art a,.ar a{color:inherit;font-weight:750;text-underline-offset:3px;display:inline-block;padding-block:4px}
@@ -55,7 +57,7 @@ h1{font-size:clamp(24px,3.4vw,34px)}
 #subs{display:flex;flex-wrap:wrap;gap:8px}#subs:empty{display:none}#subs button{border-radius:22px;padding:6px 14px}#subs button[aria-pressed=true]{background:var(--ink);color:var(--g);border-color:var(--ink)}
 @media(max-width:1000px){#pads{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){#pads{grid-template-columns:repeat(2,minmax(0,1fr))}#pads button{padding:8px 10px}
-.stage{grid-template-columns:minmax(0,1fr)}#dance{max-height:230px;order:2}.say{padding-bottom:8px}}
+.stage{grid-template-columns:minmax(0,1fr)}#scene{order:2;max-width:332px;width:100%;margin:auto}.say{padding-bottom:8px}}
 </style>
 <style>
 html{scroll-padding-top:76px}
@@ -65,22 +67,25 @@ html{scroll-padding-top:76px}
 #play{background:var(--g);color:#131313;border-color:var(--g);font-weight:850;min-width:122px}
 #now{flex:1;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#now span{font-weight:500;color:#bdbcb6;margin-left:6px}
 #bar label{display:flex;align-items:center;gap:10px;width:clamp(110px,20vw,200px)}
+#noise b:empty{display:none}#noise b{font-variant-numeric:tabular-nums;font-weight:500}
 #link:disabled{opacity:.4;cursor:default}
 #note{position:absolute;right:max(5vw,16px);top:calc(100% + 8px);background:#fff;color:#131313;border:2px solid #131313;border-radius:6px;padding:8px 14px;font-weight:650;max-width:calc(100vw - 32px)}#note:empty{display:none}
-@media(max-width:600px){#now{display:none}#bar .in{gap:12px}#bar label{flex:1;width:auto}#bar .tx{display:none}#bar button{padding:6px 14px}#play{min-width:64px;justify-content:center}}
+@media(max-width:600px){#now{display:none}#bar .in{gap:12px}#bar label{flex:1;width:auto}#bar .tx,#nb{display:none}#bar button{padding:6px 14px}#play{min-width:64px;justify-content:center}}
 </style>
 <div id="bar" role="region" aria-label="Lecteur"><div class="in">
 <button id="play"></button>
 <div id="now"></div>
+<button id="noise" aria-label="Faites du bruit !"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5" r="2.6"/><path d="M2.5 2l3 7h7l3-7M9 9v4M9 12.5l-3 4.5M9 12.5l3 4.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tx">Du bruit !</span><b id="nb"></b></button>
 <label for="vol"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 6h4l5-4v14l-5-4h-4z"/><path d="M12 5.5q3 3.5 0 7M14 3q5 6 0 12" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><input type="range" id="vol" min="0" max="100" value="65" aria-label="Volume"></label>
 <button id="link" aria-label="Partager"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1l5 5h-3.5v6h-3v-6h-3.5zM2 10h2.5v5h9v-5h2.5v7h-14z"/></svg><span class="tx">Partager</span></button>
 </div><div id="note" role="status"></div></div>
 <main>
 <section class="band" style="padding-bottom:0"><div class="in">
 <header><h1>Dis-moi ton kick</h1><p id="hello" role="status">Choisis un style, lance le son, puis change de style sans couper.</p></header>
+<p id="why">Le but n'est pas de produire un bon morceau, mais de montrer les codes de chaque genre. Un vrai titre pioche souvent dans plusieurs, avec d'autres influences. Ces codes servent de support : le plaisir d'écoute est dans les variations, et dans tout ce qui en sort.</p>
 <div id="pads" role="group" aria-label="Style"></div>
 <div class="stage">
-<svg id="dance" viewBox="0 0 520 360" role="group" aria-label="Un danseur et une danseuse face à face entre deux enceintes, qui bougent selon le style"></svg>
+<div id="scene"><svg id="dance" viewBox="0 0 520 360" role="group" aria-label="Un danseur et une danseuse face à face entre deux enceintes, qui bougent selon le style"></svg><p>Danse non contractuelle</p></div>
 <div class="say">
 <div class="name" id="name" aria-live="polite"></div>
 <div id="subs" role="group" aria-label="Variantes"></div>
@@ -364,9 +369,10 @@ const par=g=>G[g].par||g;
 const ART={house:'Frankie Knuckles|Masters at Work|Kerri Chandler',dnb:'Andy C|Noisia|LTJ Bukem',lento:'Gigi D\'Agostino|Lento Violento Man|Luca Noise',main:'Angerfist|Miss K8|DJ Mad Dog',hbass:'Hard Bass School|XS Project|DJ Blyatman',mak:'Pastis & Buenri|DJ Skudero|Xavi Metralla',ragga:'Vandal|Mandidextrous|Billx',techno:'Jeff Mills|Carl Cox|Charlotte de Witte',min:'Richie Hawtin|Robert Hood|Ricardo Villalobos',indus:'Surgeon|Regis|Ansome',htech:'Sara Landry|Nico Moreno|I Hate Models',
  trance:'Armin van Buuren|Paul van Dyk|Aly & Fila',psy:'Infected Mushroom|Astrix|Vini Vici',htr:'DJ Scot Project|Yoji Biomehanika|Cosmic Gate',big:'W&W|Hardwell|Martin Garrix',
  jump:'Jeckyll & Hyde|Patrick Jumpen|DJ Furax',hard:'Headhunterz|Wildstylez|Brennan Heart',early:'DJ Zany|The Prophet|Showtek',ital:'Technoboy|Tuneboy|Zatox',raw:'Radical Redemption|Warface|E-Force',
- happy:'Scott Brown|Hixxy|Darren Styles',tek:'Spiral Tribe|Floxytek|Billx',gabber:'Neophyte|Rotterdam Terror Corps|DJ Paul Elstak',french:'Radium|Dr. Peacock|Sefa',zaag:'Dimitri K|Barber|Major Conspiracy',
+ happy:'Party Animals~Have You Ever Been Mellow|Scooter~Friends|Scott Brown|Hixxy',tek:'Spiral Tribe|Floxytek|Billx',gabber:'Neophyte|Rotterdam Terror Corps|DJ Paul Elstak',french:'Radium|Dr. Peacock|Sefa',zaag:'Dimitri K|Barber|Major Conspiracy',
  terror:'Drokz|Noisekick|The Vizitor',speed:'Disciples of Annihilation|m1dy|DJ Sharpnel'};
-const arts=g=>ART[g].split('|').map(a=>`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(a+' '+(g=='big'?'big room':G[g].n))}" target="_blank" rel="noopener">${a.replace(/&/g,'&amp;')}</a>`).join(', ');
+// « artiste~titre » pointe vers un morceau précis
+const arts=g=>ART[g].split('|').map(a=>{const [w,t]=a.split('~'),q=t?w+' '+t:w+' '+(g=='big'?'big room':G[g].n);return`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${(t?`${w} – ${t}`:w).replace(/&/g,'&amp;')}</a>`}).join(', ');
 
 function norm(x,peak){let m=1e-6;for(const v of x)m=Math.max(m,Math.abs(v));const k=peak/m;for(let i=0;i<x.length;i++)x[i]*=k;return x}
 // d : saturation 0..1, tail 0..1, h : caractère du kick, beat : durée d'un temps en s
@@ -459,6 +465,14 @@ function tole(){const n=SR*.42|0,x=new Float32Array(n),R=[[410,.13],[1130,.09],[
  for(let i=0;i<n;i++){const t=i/SR,ex=rnd()*(Math.exp(-t/.004)+.05*Math.exp(-t/.12));let y=0;R.forEach(([f,d],j)=>{const s=st[j],q=2*Math.sin(Math.PI*f/SR);s[0]+=q*s[1];s[1]+=q*(ex-s[0]-(2/(Math.PI*f*d))*s[1]);y+=s[1]*Math.exp(-t/d*.4)});x[i]=Math.tanh(2.5*y)*Math.min(1,(n-i)/(SR*.03))}
  return norm(x,.42)}
 function snare(){const n=SR*.2|0,x=new Float32Array(n);let p=0,h=0,ph=0;for(let i=0;i<n;i++){const t=i/SR,w=rnd();h=.86*(h+w-p);p=w;ph+=T2*(185+120*Math.exp(-t/.01))/SR;x[i]=Math.tanh(1.6*(.8*Math.sin(ph)*Math.exp(-t/.045)+.75*h*Math.exp(-t/.06)))*Math.min(1,(n-i)/400)}return norm(x,.62)}
+// foule qui crie : une quinzaine de voix en dents de scie passées dans deux voyelles, du souffle et deux sifflets
+function foule(){const n=SR*2.6|0,x=new Float32Array(n),V=Array.from({length:16},()=>({f:170+260*(rnd()+1)/2,p:0,d:.12*(rnd()+1),v:4+2*rnd(),g:.6+.4*rnd()})),st=[[720,0,0],[1250,0,0],[2500,0,0]];let w1=0,w2=0;
+ for(let i=0;i<n;i++){const t=i/SR,env=Math.min(1,t/.22)**1.5*Math.exp(-Math.max(0,t-1)/.55)*Math.min(1,(n-i)/(SR*.15));let s=0;
+  for(const o of V){const u=Math.max(0,t-o.d),f=o.f*(1+.38*Math.exp(-(((u-.55)/.5)**2))+.02*Math.sin(T2*o.v*t)),dt=f/SR;o.p+=dt;if(o.p>=1)o.p--;s+=(2*o.p-1-blep(o.p,dt))*o.g*Math.min(1,u/.1)}
+  s=s*.16+rnd()*.55;let y=0;for(const q of st){const c=2*Math.sin(Math.PI*q[0]/SR);q[1]+=c*q[2];q[2]+=c*(s-q[1]-.32*q[2]);y+=q[2]*(q[0]>2000?.35:1)}
+  w1+=T2*(2100+700*Math.sin(Math.PI*Math.min(1,Math.max(0,(t-.35)/.5))))/SR;w2+=T2*(2600-500*Math.min(1,Math.max(0,(t-.9)/.4)))/SR;
+  x[i]=y*env+.22*Math.sin(w1)*(t>.35&&t<.85?Math.sin(Math.PI*(t-.35)/.5):0)+.16*Math.sin(w2)*(t>.9&&t<1.3?Math.sin(Math.PI*(t-.9)/.4):0)}
+ return norm(x,.8)}
 function clap(){const n=SR*.18|0,x=new Float32Array(n);let lo=0,bp=0;for(let i=0;i<n;i++){const t=i/SR,q=.2,e=t<.03?Math.exp(-(t%.01)/.004):Math.exp(-(t-.03)/.05);lo+=q*bp;bp+=q*(rnd()*e-lo-.6*bp);x[i]=bp}return norm(x,.36)}
 // mélodies : 64 pas, une note par pas, notée par sa ligne (0 à 12) dans la gamme du style (mineure, majeure pour le happycore) ; ligne 3 = tonique
 const TON={house:69,dnb:69,techno:43,trance:69,jump:69,hard:69,happy:72,tek:67,gabber:56,french:69,zaag:68,terror:44},SC=[0,2,3,5,7,8,10],MJ=[0,2,4,5,7,9,11],sc=g=>g=='happy'?MJ:SC,md=(a,b)=>((a%b)+b)%b;
@@ -640,10 +654,12 @@ const cones=document.querySelectorAll('.cone');
 let bump=0,litKey='';
 const kids=i=>[...$(i).children],BM=kids('beams'),LM=kids('lamps'),PO=kids('pools');
 // balayage lent et couleurs qui tournent toutes les deux mesures au plus : aucun flash, même à 300 BPM
+let noise0=-1e9;
 function light(b){
+ const nx=(performance.now()-noise0)/2600,up=nx>0&&nx<1?.24*Math.sin(Math.PI*nx):0;
  const pal=S.secret?['#fff','#fff','#fff','#fff']:LIT[par(S.g)],n=still?0:Math.floor(b/8),key=pal.join()+n%4,sp=S.p.bpm>190?.5:1;
  if(key!=litKey){litKey=key;LAMP.forEach((_,i)=>$('dance').style.setProperty('--s'+i,pal[(i+n)%4]))}
- LAMP.forEach(([x,to],i)=>{const f=to+34*Math.sin(b*Math.PI/4*sp+i*1.7),an=-Math.atan2(f-x,331)*180/Math.PI,o=S.on?.62+.12*bump:.42;
+ LAMP.forEach(([x,to],i)=>{const f=to+34*Math.sin(b*Math.PI/4*sp+i*1.7),an=-Math.atan2(f-x,331)*180/Math.PI,o=(S.on?.62+.12*bump:.42)+up;
   BM[i].setAttribute('transform',`translate(${x} 14) rotate(${an.toFixed(2)})`);BM[i].setAttribute('opacity',o.toFixed(2));
   LM[i].setAttribute('transform',`translate(${x} 12) rotate(${an.toFixed(2)})`);PO[i].setAttribute('cx',f.toFixed(1))})}
 // clic sur quelqu'un : une mesure à sauter en tapant dans les mains au-dessus de la tête
@@ -653,6 +669,16 @@ let idling=false,nextHop=0;
 // de temps en temps, quelqu'un saute tout seul : toutes les 15 à 40 secondes, toujours au début d'une mesure
 const plan=()=>nextHop=performance.now()+15000+25000*Math.random();
 function maybeHop(){if(still||performance.now()<nextHop||CH.some(v=>v!=null))return;plan();const i=Math.random()<.5?0:1;cheer(i);if(Math.random()<.2)cheer(1-i)} // une fois sur cinq, les deux
+// « Du bruit ! » : tout le monde saute, la foule crie. GoatCounter sert de compteur : un clic par visite et par style
+let crowd=0,known=false; // known : le total a bien été relu
+const showNoise=()=>$('nb').textContent=known&&crowd?crowd.toLocaleString('fr-FR'):'';
+function makeNoise(){
+ if(performance.now()-noise0<1200)return;noise0=performance.now();initAudio();ac.resume();
+ hit(buf('pfoule',foule),ac.currentTime+.02,.55);cheer(0);cheer(1);
+ if(!seen.has('bruit')&&PUB){crowd++;showNoise()}
+ ev('bruit','Du bruit !');if(!S.secret)ev('bruit-'+par(S.g),'Du bruit pour : '+G[par(S.g)].n)}
+// relit le total ; sans l'autorisation dans GoatCounter, ou hors ligne, le bouton reste simplement sans chiffre
+if(PUB)fetch('https://benoitealet.goatcounter.com/counter/bruit.json').then(r=>r.ok?r.json():null).then(d=>{if(d){known=true;crowd+=+String(d.count).replace(/\D/g,'')||0;showNoise()}}).catch(()=>{});
 function cheer(i){CH[i]=performance.now();if((!S.on||still)&&!idling){idling=true;idle()}}
 // en pause (ou sans animations), le saut tourne sur sa propre horloge
 function idle(){pose(still_t);if(CH.some(v=>v!=null)&&(!S.on||still))requestAnimationFrame(idle);else idling=false}
@@ -813,6 +839,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.a&&S.secret)answer(d.a)});
 document.querySelectorAll('[data-j]').forEach(e=>{const go=()=>{ev('perso-saute','Danseur cliqué');cheer(+e.dataset.j)};e.addEventListener('mousedown',m=>m.preventDefault());e.addEventListener('click',()=>{$('dance').classList.remove('kb');e.blur();go()});e.addEventListener('keyup',()=>$('dance').classList.add('kb')); // cadre visible au clavier seulement
  e.addEventListener('keydown',k=>{if(k.key==' '||k.key=='Enter'){k.preventDefault();k.stopPropagation();go()}})});
+$('noise').onclick=makeNoise;
 $('play').onclick=()=>S.on?pause():start();
 $('reset').onclick=()=>{S.mute={};const k=S.keep;S.keep=false;delete S.mels[S.g];load(S.g);S.keep=k;ui()};
 $('solo').onclick=()=>{S.mute=isSolo()?{}:{bass:1,hat:1,clap:1,mel:1};ui();wave()};
