@@ -492,7 +492,7 @@ function changed(){for(const k in cache)if(k!='h'&&k!='c'&&k[0]!='p')delete cach
 function load(g,fromDuel,quiz){
  const mine=S.mel;
  if(!fromDuel){S.duel=null;S.secret=false}
- if(par(g)!=par(S.g))swap=Math.random()<.5;
+ if(par(g)!=par(S.g)){swap=Math.random()<.5;slowL=Math.random()<.5}
  S.g=g;S.p={...G[g].p};if(S.lock||S.duel)S.p.bpm=LOCK;
  if(S.keep&&!fromDuel&&!quiz&&S.mels[g]!==mine)S.mels[g]=[...mine];
  S.mel=!fromDuel&&!quiz&&S.mels[g]||orig(g);past=[];S.pat=pats(g);S.fx=[...(G[g].fx||Array(8).fill(0))];S.fe=2;changed();ui();wave()}
@@ -535,7 +535,7 @@ const PA={
  zaag:{sk:{top:'#1f7a55',leg:'#4a3324',shoe:'#c98a2b',skin:'#f3c6a5',st:'#4a3324'},back:'<path d="M-16 6q-16 14-10 40M-8 10q-10 16-4 38" stroke="#e07a2b" stroke-width="9"/>',front:'<path d="M-24 0a24 24 0 0 1 46-11l-26 0-8 14z" fill="#e07a2b"/><path d="M-4-26a26 26 0 0 0-6 26" stroke="#161616" stroke-width="6"/><circle cx="-6" cy="2" r="11" fill="#ffd21f"/>'+LASH},
  terror:{sk:{top:'#7a1420',leg:'#2a2a2e',shoe:'#161616',skin:'#f1ece2',st:'#a270ff'},back:'<path d="M-26-6q-10 34-4 58 22 0 32-22l0-36z" fill="#161616"/>',front:'<path d="M-25 4a25 25 0 0 1 49-10l-22-6-10 12-4 26z" fill="#161616"/><path d="M-12-20l-6 40" stroke="#b3261e" stroke-width="5"/><circle cx="9" cy="0" r="5" fill="#161616"/><circle cx="19" cy="0" r="4" fill="#161616"/><path d="M9 5v7M19 4v6" stroke="#161616" stroke-width="2"/><path d="M10 15h8" stroke="#b3261e" stroke-width="4"/>'}};
 const WOMAN={trance:1,happy:1}; // dans SK et HEAD, tous les autres sont des hommes ; PA donne toujours l'autre
-let swap=Math.random()<.5;
+let swap=Math.random()<.5,slowL=Math.random()<.5; // qui est à gauche, qui danse à mi-tempo
 const spk=x=>`<g transform="translate(${x} 96)"><path d="M0 0h92v244h-92z" fill="#1b1b1e" stroke="#5b5b63" stroke-width="1.5"/><path d="M80 0h12v244h-12z" fill="#000"/><circle cx="42" cy="46" r="26" fill="#3a3a38"/><circle cx="42" cy="46" r="10" fill="#171717"/><g class="cone" transform="translate(42 160)"><circle r="36" fill="#4a4a47"/><circle r="27" fill="#2a2a28"/><circle r="12" fill="var(--g)"/></g></g>`;
 // quatre projecteurs : [position, point visé] ; couleurs par style
 const LAMP=[[75,150],[195,350],[325,170],[445,370]];
@@ -573,9 +573,9 @@ function fig(b,x,dir,me){
  const face=S.secret?`<text y="10" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" transform="scale(${dir} 1)">?</text>`:me?PA[k].front:HEAD[k];
  const at=`<g transform="translate(${hd[0].toFixed(1)} ${hd[1].toFixed(1)}) rotate(${(q[0]*1.4).toFixed(1)})">`;
  return`<g transform="translate(${x} 34) scale(${dir*.9} .9)">`+rim(-3.5,cb)+rim(3.5,cf)+(me&&!S.secret?at+PA[k].back+'</g>':'')+leg(R)+leg(L)+ln([hip,sh],c.top,tw)+ln([pt(hip,180-q[0],84),neck],c.skin,woman?12:15)+edge(AR,cf)+arm(AR)+edge(AL,cb)+arm(AL)+at+`<circle r="24" fill="${c.skin}"/>${face}</g></g>`}
-function pose(t){ // t : position en temps ; au-delà de 190 BPM, on danse deux fois moins vite que le kick
- const b=S.p.bpm>=190?t/2:t;light(t);
- $('body').innerHTML=fig(b,148,1,swap)+fig(b+1,372,-1,!swap)} // en miroir, décalés d'un temps pour se répondre
+function pose(t){ // t : position en temps ; dès 190 BPM, l'un des deux danse à mi-tempo, l'autre suit chaque kick
+ const half=S.p.bpm>=190,bl=half&&slowL?t/2:t,br=half&&!slowL?t/2:t;light(t);
+ $('body').innerHTML=fig(bl,148,1,swap)+fig(br+1,372,-1,!swap)} // en miroir, décalés d'un temps pour se répondre
 
 function frame(){
  if(!S.on)return;const t=ac.currentTime-(ac.outputLatency||0);let cur;
