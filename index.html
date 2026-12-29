@@ -70,6 +70,7 @@ html{scroll-padding-top:76px}
 #noise b:empty{display:none}#noise b{font-variant-numeric:tabular-nums;font-weight:500}
 #link:disabled{opacity:.4;cursor:default}
 #note{position:absolute;right:max(5vw,16px);top:calc(100% + 8px);background:#fff;color:#131313;border:2px solid #131313;border-radius:6px;padding:8px 14px;font-weight:650;max-width:calc(100vw - 32px)}#note:empty{display:none}
+#tip{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:calc(100% + 8px);max-width:460px;margin:auto;background:#fff;color:#131313;border:2px solid #131313;border-radius:6px;padding:12px 14px;display:flex;gap:14px;align-items:center;font-weight:600;line-height:1.35}#tip[hidden]{display:none}#tip button{background:#131313;color:#fff}
 @media(max-width:600px){#now{display:none}#bar .in{gap:12px}#bar label{flex:1;width:auto}#bar .tx,#nb{display:none}#bar button{padding:6px 14px}#play{min-width:64px;justify-content:center}}
 </style>
 <div id="bar" role="region" aria-label="Lecteur"><div class="in">
@@ -78,7 +79,8 @@ html{scroll-padding-top:76px}
 <button id="noise" aria-label="Faites du bruit !"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5" r="2.6"/><path d="M2.5 2l3 7h7l3-7M9 9v4M9 12.5l-3 4.5M9 12.5l3 4.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tx">Du bruit !</span><b id="nb"></b></button>
 <label for="vol"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 6h4l5-4v14l-5-4h-4z"/><path d="M12 5.5q3 3.5 0 7M14 3q5 6 0 12" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><input type="range" id="vol" min="0" max="100" value="65" aria-label="Volume"></label>
 <button id="link" aria-label="Partager"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1l5 5h-3.5v6h-3v-6h-3.5zM2 10h2.5v5h9v-5h2.5v7h-14z"/></svg><span class="tx">Partager</span></button>
-</div><div id="note" role="status"></div></div>
+</div><div id="note" role="status"></div>
+<div id="tip" role="alert" hidden><p>Tu n'entends rien ? Désactive le mode silencieux et monte le volume.</p><button id="tipok">Compris</button></div></div>
 <main>
 <section class="band" style="padding-bottom:0"><div class="in">
 <header><h1>Dis-moi ton kick</h1><p id="hello" role="status">Choisis un style, lance le son, puis change de style sans couper.</p></header>
@@ -223,7 +225,7 @@ select{font:inherit;font-size:16px;font-weight:650;color:var(--on);background:#3
 <h2>Pour l'expliquer sans matériel</h2>
 <p style="margin-top:10px">Fais le bruit avec la bouche, ça marche mieux que les mots.</p>
 <div id="rows"></div>
-<p style="margin-top:20px;font-size:14px;color:#c9c8c2">Tempos indicatifs : les sources et les époques varient. Tous les sons sont des imitations fabriquées par la page, pas des extraits de morceaux. Écoute au casque ou sur enceintes : un haut-parleur de téléphone coupe les basses. Pas de son sur iPhone ? Désactive le mode silencieux.</p>
+<p style="margin-top:20px;font-size:14px;color:#c9c8c2">Tempos indicatifs : les sources et les époques varient. Tous les sons sont des imitations fabriquées par la page, pas des extraits de morceaux. Écoute au casque ou sur enceintes : un haut-parleur de téléphone coupe les basses. Pas de son sur iPhone ? Monte le volume et, si ça ne suffit pas, désactive le mode silencieux.</p>
 <p id="stats" hidden style="margin-top:8px;font-size:14px;color:#c9c8c2">Visites comptées sans cookies avec <a href="https://www.goatcounter.com" style="color:inherit">GoatCounter</a> : provenance, pays, navigateur, taille d'écran et fonctions utilisées. Tes sons et tes mélodies ne sont pas envoyés.</p>
 </div></section>
 </main>
@@ -553,7 +555,23 @@ function setChar(){ // le caractère caché du kick glisse avec les réglages
 const kickData=f=>kick(S.p.drive/100,S.p.tail/100,char,beat(),f,S.p.saw/100);
 const bk=()=>G[S.g].bk;
 function buf(key,make){if(cache[key])return cache[key];const x=make(),b=ac.createBuffer(1,x.length,SR);b.getChannelData(0).set(x);return cache[key]=b}
+// iPhone : sans ça, le mode silencieux coupe le son des pages web. On se déclare lecteur de musique (Safari récent)
+// ou, sur les plus anciens, on fait tourner une piste muette qui ouvre le canal « média ».
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+let mute;
+function silentOK(){
+ if('audioSession' in navigator){try{navigator.audioSession.type='playback'}catch{}}
+ else if(IOS&&!mute){const n=4000,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+  mute=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));mute.loop=true;mute.setAttribute('playsinline','')}
+ mute?.play().catch(()=>{});
+}
+// le mode silencieux ne se lit pas : on prévient sur tous les iPhone et iPad, une seule fois, à la première lecture
+function tip(){let seenTip=false;try{seenTip=!!localStorage.getItem('kick1-tip')}catch{}
+ if(IOS&&!seenTip)$('tip').hidden=false}
+$('tipok').onclick=()=>{$('tip').hidden=true;try{localStorage.setItem('kick1-tip','1')}catch{}};
 function initAudio(){
+ silentOK();
  if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
  volN=ac.createGain();const c=ac.createDynamicsCompressor();c.threshold.value=-9;c.ratio.value=8;c.attack.value=.002;c.release.value=.09;
  out=ac.createGain();out.gain.value=.62;out.connect(c);c.connect(volN);volN.connect(ac.destination);setVol();
@@ -586,10 +604,10 @@ function sched(){
   if(D.pad&&s16==0&&!m.mel)for(const w of chord(S.g,bar).slice(0,3)){const n=note(S.g,w)-12,g=hit(buf('p'+n,()=>lead('pad',n,b)),t,.5,leadBus),e=t+Math.min(4*b,2);g.gain.setValueAtTime(.5,e-.08);g.gain.linearRampToValueAtTime(0,e+.04)}
   queue.push({t,s:step,k:hits.length>0});nextT+=sp;step++}
 }
-function start(){if(S.duel)ev('duel','Duel lancé');else if(!S.secret)ev('ecoute-'+S.g,'Écoute : '+G[S.g].n);initAudio();ac.resume();if(!S.on){S.on=true;plan();queue=[];lastK=null;nextT=ac.currentTime+.08;timer=setInterval(sched,30);requestAnimationFrame(frame)}ui()}
+function start(){if(S.duel)ev('duel','Duel lancé');else if(!S.secret)ev('ecoute-'+S.g,'Écoute : '+G[S.g].n);initAudio();ac.resume();tip();setTimeout(()=>{if(S.on&&ac.state!='running'){pause();say('Le navigateur a bloqué le son. Appuie encore sur Lecture.')}},1500);if(!S.on){S.on=true;plan();queue=[];lastK=null;nextT=ac.currentTime+.08;timer=setInterval(sched,30);requestAnimationFrame(frame)}ui()}
 // pause : on garde la position (et le duel en cours) ; stop : on arrête un duel
 function stop(){S.duel=null;pause()}
-function pause(){S.on=false;clearInterval(timer);for(const k of ks){k.gain.cancelScheduledValues(0);k.gain.setTargetAtTime(0,ac.currentTime,.01)}ks=[];queue=[];document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));$('ph').hidden=true;tabs.forEach(b=>b.classList.remove('play'));ui()}
+function pause(){S.on=false;mute?.pause();clearInterval(timer);for(const k of ks){k.gain.cancelScheduledValues(0);k.gain.setTargetAtTime(0,ac.currentTime,.01)}ks=[];queue=[];document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));$('ph').hidden=true;tabs.forEach(b=>b.classList.remove('play'));ui()}
 
 /* ---------- état ---------- */
 let dirty;
