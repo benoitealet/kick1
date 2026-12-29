@@ -1,10 +1,10 @@
 # Dis-moi ton kick
 
-Une petite appli web pour entendre et expliquer les différences entre techno, trance, jumpstyle, hardstyle, happy hardcore, hardtek, gabber, frenchcore, zaag et terrorcore.
+Une petite appli web pour entendre et expliquer les différences entre house, techno, trance, jumpstyle, hardstyle, happy hardcore, hardtek, drum and bass, gabber, frenchcore, zaag et terrorcore.
 
 **Jouer : https://benoitealet.github.io/kick1/**
 
-- Dix styles et leurs variantes (psytrance, hard techno, rawstyle, speedcore…) à écouter, avec passage de l'un à l'autre sans couper le son
+- Douze styles et quinze variantes (psytrance, big room, techno indus, hardstyle italien, lento violento, makina, raggatek, speedcore…), avec des artistes à écouter
 - Réglages du kick : tempo, saturation, longueur, basse, retard du contretemps, dents de scie
 - Séquenceur 16 pas, octave et rafales sur le kick
 - Éditeur de mélodie, avec tirage au hasard
