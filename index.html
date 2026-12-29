@@ -48,7 +48,7 @@ h1{font-size:clamp(24px,3.4vw,34px)}
 #dance{display:block;width:100%;max-height:440px}
 .say{padding-bottom:20px;display:grid;gap:14px}
 #art a,.ar a{color:inherit;font-weight:750;text-underline-offset:3px;display:inline-block;padding-block:4px}
-.name{font-size:clamp(36px,6.6vw,84px);overflow-wrap:normal}
+.name{font-size:clamp(36px,6.6vw,84px);white-space:nowrap}
 #line{font-size:clamp(17px,1.9vw,21px);line-height:1.4;font-weight:550}
 .wave{position:relative;padding-top:24px}
 .wave svg{display:block;width:100%;height:clamp(90px,13vw,150px)}
@@ -810,12 +810,15 @@ function fromLink(){const h=location.hash;if(!h.startsWith('#KICK1.'))return;con
  ev('son-recu','Son reçu par lien');endQuiz();apply(d);$('hello').textContent='On t\'a envoyé un son : '+G[d.g].n.toLowerCase()+' à '+d.p.bpm+' BPM. '+(S.on?'Il joue déjà.':'Lance-le !')}
 addEventListener('hashchange',fromLink);
 const FX=['–','Oct','¼','⅛'],FL=['aucun','octave au-dessus','rafale au quart de temps','rafale au huitième de temps'];
+// le nom du style tient toujours sur une ligne : on réduit la police juste ce qu'il faut
+function fit(){const e=$('name');e.style.fontSize='';const w=e.clientWidth,n=e.scrollWidth;if(n>w)e.style.fontSize=Math.floor(parseFloat(getComputedStyle(e).fontSize)*w/n*.99)+'px'}
+let fitW=0;const fitRO=new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w!=fitW){fitW=w;fit()}});fitRO.observe($('name'));document.fonts?.ready.then(fit);
 function ui(){
  syncUrl();
  roll();$('fe').value=S.fe;document.querySelectorAll('[data-f]').forEach((b,i)=>{const v=S.secret?0:S.fx[i];b.textContent=FX[v];b.classList.toggle('on',v>0);b.setAttribute('aria-label',`Temps ${(i>>1)+1}, ${i%2?'seconde':'première'} moitié : ${FL[v]}`)});document.querySelector('.fx').style.opacity=S.mute.fx||S.mute.kick?.35:1;
  const D=G[S.g],x=S.secret,w=near(S.p,S.lock||!!S.duel,S.g);
  document.documentElement.style.setProperty('--g',x?'#dcdbd5':D.c);
- $('name').textContent=x?'Mystère':D.n;$('line').textContent=x?'Réponds au blind test, plus bas, pour découvrir le style.':D.line;$('art').innerHTML=x?'':'À écouter : '+arts(S.g);
+ const nom=x?'Mystère':D.n;if($('name').textContent!=nom){$('name').textContent=nom;fit()}$('line').textContent=x?'Réponds au blind test, plus bas, pour découvrir le style.':D.line;$('art').innerHTML=x?'':'À écouter : '+arts(S.g);
  $('play').innerHTML=S.on?'<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14h-4zM11 2h4v14h-4z"/></svg><span class="tx">Pause</span>':'<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1l13 8-13 8z"/></svg><span class="tx">Lecture</span>';
  $('play').setAttribute('aria-label',S.on?'Pause':'Lecture');$('now').innerHTML=x?'Mystère':`${D.n}<span>${S.p.bpm} BPM</span>`;$('link').disabled=x;
  const pa=par(S.g),fam=[pa,...Object.keys(SUB).filter(k=>SUB[k].par==pa)];
