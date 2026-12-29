@@ -201,6 +201,7 @@ select{font:inherit;font-size:16px;font-weight:650;color:var(--on);background:#3
 <p style="margin-top:10px">Fais le bruit avec la bouche, ça marche mieux que les mots.</p>
 <div id="rows"></div>
 <p style="margin-top:20px;font-size:14px;color:#c9c8c2">Tempos indicatifs : les sources et les époques varient. Tous les sons sont des imitations fabriquées par la page, pas des extraits de morceaux. Écoute au casque ou sur enceintes : un haut-parleur de téléphone coupe les basses. Pas de son sur iPhone ? Désactive le mode silencieux.</p>
+<p id="stats" hidden style="margin-top:8px;font-size:14px;color:#c9c8c2">Visites comptées sans cookies avec <a href="https://www.goatcounter.com" style="color:inherit">GoatCounter</a> : provenance, pays, navigateur, taille d'écran et fonctions utilisées. Tes sons et tes mélodies ne sont pas envoyés.</p>
 </div></section>
 </main>
 
@@ -391,6 +392,10 @@ function near(p,noTempo){const w={};let s=0;for(const g of ID){const q=G[g].p;le
 <script>
 {
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,LOCK=160;
+// statistiques, uniquement sur le site public ; chaque action compte une fois par visite, et le # de l'adresse (le son partagé) n'est jamais transmis
+const PUB=location.hostname=='benoitealet.github.io',seen=new Set(),wait=[];
+function ev(path,title){if(!PUB||seen.has(path))return;seen.add(path);const e={path,title,event:true};window.goatcounter?.count?window.goatcounter.count(e):wait.push(e)}
+if(PUB){$('stats').hidden=false;window.goatcounter={path:'/kick1/'};const c=document.createElement('script');c.async=true;c.dataset.goatcounter='https://benoitealet.goatcounter.com/count';c.src='https://gc.zgo.at/count.js';c.onload=()=>wait.splice(0).forEach(e=>window.goatcounter?.count?.(e));document.body.append(c)}
 const PK=['bpm','drive','tail','bass','late','saw'];
 const S={g:'hard',v:0,p:{...G.hard.p},lock:false,mute:{},pat:null,mel:null,mels:{},keep:false,fx:[...G.hard.fx],fe:2,on:false,secret:false,duel:null,score:[0,0,0]};
 const pats=g=>({kick:[...K4],bass:[...G[g].bs],hat:[...G[g].hs],clap:[...G[g].cs]});
@@ -442,7 +447,7 @@ function sched(){
   const w=S.mel[step%64];if(!m.mel&&w>=0)for(const n of voices(w)){hit(buf('l'+D.lead+n,()=>lead(D.lead,n,b)),t+(S.p.late&&step%4==3?(S.mel[step%64-1]>=0?lag(2)/2:lag(2)-sp):lag(step)),D.lead=='piano'?.55:1,leadBus)}
   queue.push({t,s:step,k:hits.length>0});nextT+=sp;step++}
 }
-function start(){initAudio();ac.resume();if(!S.on){S.on=true;step=0;queue=[];lastK=null;nextT=ac.currentTime+.08;timer=setInterval(sched,30);requestAnimationFrame(frame)}ui()}
+function start(){if(S.duel)ev('duel','Duel lancé');else if(!S.secret)ev('ecoute-'+S.g,'Écoute : '+G[S.g].n);initAudio();ac.resume();if(!S.on){S.on=true;step=0;queue=[];lastK=null;nextT=ac.currentTime+.08;timer=setInterval(sched,30);requestAnimationFrame(frame)}ui()}
 function stop(){S.on=false;clearInterval(timer);for(const k of ks){k.gain.cancelScheduledValues(0);k.gain.setTargetAtTime(0,ac.currentTime,.01)}ks=[];queue=[];S.duel=null;document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));$('ph').hidden=true;tabs.forEach(b=>b.classList.remove('play'));pose(0);ui()}
 
 /* ---------- état ---------- */
@@ -553,7 +558,7 @@ $('roll').addEventListener('pointermove',e=>{if(!drag)return;const b=document.el
 for(const k of['pointerup','pointercancel'])addEventListener(k,()=>drag=null);
 $('roll').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail==0){save();put(+b.dataset.c,+b.dataset.w,b.classList.contains('on'))}});
 $('roll').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-16,ArrowDown:16}[e.key],i=cells.indexOf(e.target);if(!d||i<0)return;e.preventDefault();const n=cells[i+d];if(n){e.target.tabIndex=-1;n.tabIndex=0;n.focus()}});
-$('rand').onclick=()=>{save();setMel(randMel(S.g));start()};
+$('rand').onclick=()=>{ev('melodie-hasard','Mélodie au hasard');save();setMel(randMel(S.g));start()};
 $('undo').onclick=()=>{if(past.length)setMel(past.pop())};
 $('rep').onclick=()=>{save();const b=S.mel.slice(bar*16,bar*16+16);setMel([...b,...b,...b,...b])};
 $('clr').onclick=()=>{save();setMel(Array(64).fill(-1))};
@@ -564,7 +569,7 @@ $('exp').onclick=async()=>{const c=$('code');c.value=pack(S);
  catch{c.focus();c.select();$('msg').textContent='Code prêt et sélectionné : copie-le à la main.'}};
 // adresse publique du site : les liens y mènent toujours, même créés depuis une copie de la page
 const SITE='https://benoitealet.github.io/kick1/';
-$('link').onclick=async()=>{const url=SITE+'#'+pack(S),n=G[S.g].n.toLowerCase();
+$('link').onclick=async()=>{ev('lien-cree','Lien de partage créé');const url=SITE+'#'+pack(S),n=G[S.g].n.toLowerCase();
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Dis-moi ton kick',text:'Écoute mon '+n+' à '+S.p.bpm+' BPM',url});$('msg').textContent='Lien partagé.';return}catch(e){if(e.name=='AbortError')return}}
  try{await navigator.clipboard.writeText(url);$('msg').textContent='Lien copié. Envoie-le à qui tu veux.'}
  catch{const c=$('code');c.value=url;c.focus();c.select();$('msg').textContent='Lien prêt et sélectionné : copie-le à la main.'}};
@@ -575,7 +580,7 @@ $('imp').onclick=()=>{const t=$('code').value,d=unpack(t);
 // son reçu par lien ; le navigateur interdit de lancer le son sans clic, on invite donc à le faire
 function fromLink(){const h=location.hash;if(!h.startsWith('#KICK1.'))return;const d=unpack(h);
  if(!d){$('hello').textContent='Le lien reçu est incomplet : demande à ce qu\'on te le renvoie. En attendant, tout le reste marche.';return}
- endQuiz();apply(d);$('hello').textContent='On t\'a envoyé un son : '+G[d.g].n.toLowerCase()+' à '+d.p.bpm+' BPM. '+(S.on?'Il joue déjà.':'Lance-le !')}
+ ev('son-recu','Son reçu par lien');endQuiz();apply(d);$('hello').textContent='On t\'a envoyé un son : '+G[d.g].n.toLowerCase()+' à '+d.p.bpm+' BPM. '+(S.on?'Il joue déjà.':'Lance-le !')}
 addEventListener('hashchange',fromLink);
 const FX=['–','Oct','¼','⅛'],FL=['aucun','octave au-dessus','rafale au quart de temps','rafale au huitième de temps'];
 function ui(){
@@ -622,7 +627,7 @@ addEventListener('keydown',e=>{if(e.target.closest?.('textarea')||e.target.close
 
 /* ---------- blind test ---------- */
 let prev;
-$('next').onclick=()=>{let g;do g=ID[Math.floor(Math.random()*ID.length)];while(g==prev);prev=g;S.mute={};S.duel=null;
+$('next').onclick=()=>{ev('blind-test','Blind test joué');let g;do g=ID[Math.floor(Math.random()*ID.length)];while(g==prev);prev=g;S.mute={};S.duel=null;
  const l=S.lock;S.lock=$('hard').checked;load(g,false,true);S.lock=l;S.secret=true;step=0;ui();wave();start();
  document.querySelectorAll('[data-a]').forEach(b=>{b.disabled=false;b.className=''});$('next').textContent='Changer de boucle';$('fb').textContent='Écoute d\'abord le kick : rond ou écrasé, court ou long ? Puis ce qu\'il y a entre deux kicks.'};
 function answer(a){const g=S.g,ok=a==g,s=S.score;s[1]++;if(ok){s[0]++;s[2]++}else s[2]=0;S.secret=false;
