@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dis-moi ton kick</title>
-<meta name="claude:search" content="Appli musicale interactive en français pour entendre et expliquer les différences entre techno, jumpstyle, hardstyle, gabber, frenchcore et zaag. On lance une boucle, on tord le tempo, la saturation, la longueur du kick, la basse, son retard et le grain de scie, on modifie un séquenceur 16 pas, on ajoute au kick une octave ou des rafales, on dessine sa mélodie ou on la tire au hasard, on exporte et importe son réglage par un code, on compare des duels et on joue à un quiz à l'oreille. Grands aplats de couleur par genre, danseur animé, forme d'onde. Boîte à rythmes, blind test EDM.">
+<meta name="claude:search" content="Appli musicale interactive en français pour entendre et expliquer les différences entre techno, jumpstyle, hardstyle, happy hardcore, hardtek, gabber, frenchcore, zaag et terrorcore. On lance une boucle, on tord le tempo, la saturation, la longueur du kick, la basse, son retard et le grain de scie, on modifie un séquenceur 16 pas, on ajoute au kick une octave ou des rafales, on dessine sa mélodie ou on la tire au hasard, on exporte et importe son réglage par un code, on compare des duels et on joue à un quiz à l'oreille. Grands aplats de couleur par genre, danseur animé, forme d'onde. Boîte à rythmes, blind test EDM.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
@@ -30,7 +30,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:36px;border-radius:4px;bac
 <style>
 header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
 h1{font-size:clamp(24px,3.4vw,34px)}
-#pads{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#pads{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
 #pads button{text-align:left;padding:10px 12px;line-height:1.2;font-stretch:105%;font-weight:850;font-size:clamp(14px,1.9vw,19px)}
 #pads small{display:block;font-weight:500;font-size:14px;font-stretch:100%}
 #pads button[aria-pressed=true]{background:var(--ink);color:var(--g);border-color:var(--ink)}
@@ -45,7 +45,8 @@ h1{font-size:clamp(24px,3.4vw,34px)}
 .wave svg{display:block;width:100%;height:clamp(90px,13vw,150px)}
 .wave b{position:absolute;top:0;font-size:14px;line-height:1.3;white-space:nowrap}
 .wave p{font-size:14px;margin-top:4px}
-@media(max-width:900px){#pads{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1101px){#pads button{font-size:16px;font-stretch:88%;padding:10px}}
+@media(max-width:1100px){#pads{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){#pads button{padding:8px;font-stretch:90%}
 .stage{grid-template-columns:minmax(0,1fr)}#dance{max-height:230px;order:2}.say{padding-bottom:8px}}
 </style>
@@ -95,7 +96,7 @@ select{font:inherit;font-size:16px;font-weight:650;color:var(--on);background:#3
 <div class="top"><h2>Tords le son</h2><p>Six réglages suffisent presque à passer d'un style à l'autre.</p></div>
 <div class="cols">
 <div id="knobs">
-<div class="k"><label for="bpm">Tempo <output id="obpm"></output></label><input type="range" id="bpm" min="110" max="230" step="1"><div class="ends"><span>on marche</span><span>on sprinte</span></div></div>
+<div class="k"><label for="bpm">Tempo <output id="obpm"></output></label><input type="range" id="bpm" min="110" max="270" step="1"><div class="ends"><span>on marche</span><span>on sprinte</span></div></div>
 <div class="k"><label for="drive">Saturation du kick <output id="odrive"></output></label><input type="range" id="drive" min="0" max="100"><div class="ends"><span>rond</span><span>broyé</span></div></div>
 <div class="k"><label for="tail">Longueur du kick <output id="otail"></output></label><input type="range" id="tail" min="0" max="100"><div class="ends"><span>« poc »</span><span>« pwoooom »</span></div></div>
 <div class="k"><label for="bass">Basse entre les kicks <output id="obass"></output></label><input type="range" id="bass" min="0" max="100"><div class="ends"><span>aucune</span><span>elle rebondit</span></div></div>
@@ -170,7 +171,7 @@ select{font:inherit;font-size:16px;font-weight:650;color:var(--on);background:#3
 </style>
 <section class="band" id="quiz"><div class="in q">
 <div><h2>Blind test</h2><div id="score">0 / 0</div><p id="streak">Aucune manche jouée</p>
-<p id="fb" aria-live="polite">Une boucle au hasard, six réponses possibles. Le haut de la page reste masqué tant que tu n'as pas répondu.</p>
+<p id="fb" aria-live="polite">Une boucle au hasard, neuf réponses possibles. Le haut de la page reste masqué tant que tu n'as pas répondu.</p>
 <button id="next">Lancer une manche</button>
 <label class="chk" style="margin-top:8px"><input type="checkbox" id="hard"> Mode dur : toutes les boucles à 160 BPM</label></div>
 <div id="ans"></div>
@@ -220,6 +221,20 @@ const G={
   line:'Le kick a deux morceaux : une attaque sèche, puis une longue queue saturée qui joue des notes. Par-dessus, de grandes mélodies.',
   ono:'« TOK-wooom, TOK-wooom »',from:'Pays-Bas, vers 2000. Le kick chante la basse, et saute souvent d\'une octave ou part en rafale sur le 4e temps.',
   clue:'L\'attaque « tok », puis une longue queue qui change de note avec la mélodie.'},
+ happy:{n:'Happycore',c:'#4fe0d0',r:[160,180],p:{bpm:172,drive:52,tail:32,bass:62,saw:0,late:0},h:{f0:55,punch:340,drop:.018,gap:0,growl:0,lp:6000,grit:.3,tok:.7},
+  roots:[65.41,49,55,43.65],bk:'pluck',lead:'piano',
+  rows:'7..7..9.7..5..7.6..6..7.6..4..2.5..5..7.8..7..5.6..6..8.9.8.7.5.',
+  bs:[2,6,10,14],hs:[0,2,3,4,6,8,10,11,12,14],cs:[4,7,9,12,15],
+  line:'Le happy hardcore : même vitesse que le gabber, humeur opposée. Accords de piano en majeur, basse qui sautille et caisse claire de breakbeat autour du kick.',
+  ono:'« Poum-tchi-poum-tchi, plinn plinn ! »',from:'Royaume-Uni et Pays-Bas, début des années 90. Piano, voix aiguës et refrains à chanter les bras en l\'air.',
+  clue:'Piano en accords majeurs et caisse claire bavarde : c\'est joyeux.'},
+ tek:{n:'Hardtek',c:'#a6e04b',r:[150,185],p:{bpm:170,drive:34,tail:28,bass:78,saw:0,late:0},h:{f0:56,punch:360,drop:.016,gap:0,growl:0,lp:5500,grit:.3,tok:.8},
+  roots:[49,49,49,49],bk:'bounce',lead:'blip',
+  rows:'3..3..5...3.7...3..3..5...3.2...3..3..5...3.7..73..3..7..83.5.2.',
+  bs:[2,3,6,7,10,11,14,15],hs:[2,6,10,14],cs:[4,12],
+  line:'Le son des free parties. Un kick court et percutant, une basse qui répond en doubles-croches : kick, basse-basse, kick, basse-basse. Ça tape du pied devant le mur de son.',
+  ono:'« Tac-doudou, tac-doudou »',from:'Free parties européennes, surtout françaises, années 90. Boucles mentales, petits bruits rigolos, peu de mélodie.',
+  clue:'Kick court peu saturé, puis deux petites basses qui rebondissent à chaque temps.'},
  gabber:{n:'Gabber',c:'#ff6470',r:[160,190],p:{bpm:175,drive:100,tail:68,bass:0,saw:0,late:0},h:{f0:50,punch:330,drop:.06,gap:0,growl:.2,lp:9500,grit:.2,tok:.4},
   roots:[51.9,51.9,51.9,51.9],bk:'pluck',lead:'hoover',
   mel:[[0,56],[6,56],[8,59],[14,54],[16,56],[22,56],[24,51],[32,56],[38,56],[40,59],[46,61],[48,59],[54,56],[56,54]],
@@ -240,7 +255,14 @@ const G={
   bs:[2,6,10,14],hs:[2,6,10,14],cs:[],
   line:'« Scie » en néerlandais. C\'est d\'abord un type de kick plus qu\'un genre : une onde en dents de scie saturée, sèche et tranchante comme une tronçonneuse. On l\'entend surtout en uptempo et en rawstyle.',
   ono:'« DZAK ! DZAK ! DZAK ! »',from:'Scène hard néerlandaise récente. Vers 160 BPM en rawstyle, autour de 200 et plus en uptempo.',
-  clue:'Le kick tranche : un grincement métallique et sec, dès l\'attaque, à la place de la queue ronde.'}};
+  clue:'Le kick tranche : un grincement métallique et sec, dès l\'attaque, à la place de la queue ronde.'},
+ terror:{n:'Terrorcore',c:'#b69cff',r:[200,260],p:{bpm:230,drive:100,tail:90,bass:0,saw:38,late:0},h:{f0:60,punch:750,drop:.035,gap:0,growl:.4,lp:9500,grit:1.4,tok:.9},
+  fx:[0,0,0,0,0,0,0,3],roots:[51.9,51.9,51.9,46.25],bk:'dist',lead:'dark',
+  rows:'3...............1...............3.......4.......2...............',
+  bs:[2,6,10,14],hs:[0,2,4,6,8,10,12,14],cs:[],
+  line:'Le gabber poussé à bout : plus rapide, plus sale, plus sombre. Le kick est broyé jusqu\'au grain et ne laisse presque aucun silence, avec des nappes de film d\'horreur derrière.',
+  ono:'« KRAKRAKRAKRA »',from:'Branche extrême du hardcore. Au-delà, vers 300 BPM, on parle plutôt de speedcore, mais la frontière est floue.',
+  clue:'Kick broyé sans silence, rafales et nappes dissonantes : une ambiance de film d\'horreur.'}};
 const ID=Object.keys(G),K4=[0,4,8,12];
 const VAR={n:'Années 2000 : reverse bass',p:{bpm:145,drive:58,tail:36,bass:92,saw:0,late:0},line:'La version des débuts : kick court et « reverse bass », une basse qui enfle à l\'envers entre les kicks. D\'où la confusion avec le jumpstyle.'};
 
@@ -282,6 +304,7 @@ function saws(fs,dur,o){ // o : env(t), lp(t), bend(t), drive
  return x}
 function bass(kind,f,beat){
  if(kind=='roll')return norm(saws([f,f],beat*.25,{env:t=>Math.exp(-t/.14),lp:()=>420,drive:2.5}),.6);
+ if(kind=='bounce')return norm(saws([f,f*2.004],beat*.23,{env:t=>Math.exp(-t/.07),lp:t=>300+2000*Math.exp(-t/.03),drive:2.6}),.8);
  if(kind=='reverse')return norm(saws([f*1.003,f,f*2],beat*.49,{env:t=>Math.min(1,(t/(beat*.4))**1.6),lp:t=>300+1700*t/(beat*.5),drive:3}),.75);
  if(kind=='dist')return norm(saws([f*2,f,f*1.004],beat*.47,{env:t=>Math.exp(-t/.3),lp:t=>900+2600*Math.exp(-t/.05),drive:7}),.72);
  return norm(saws([f,f*2.004],beat*.44,{env:t=>Math.exp(-t/.16),lp:t=>280+1500*Math.exp(-t/.04),drive:2.4}),.78)}
@@ -292,6 +315,13 @@ function lead(kind,m,beat){const f=hz(m);
   for(let i=0;i<n;i++){const t=i/SR,dt=f*2/SR;p+=dt;if(p>=1)p--;const v=2*p-1-blep(p,dt),q=2*Math.sin(Math.PI*(420+2600*Math.exp(-t/.05))/SR);
    lo+=q*bp;bp+=q*(v-lo-.2*bp);x[i]=Math.tanh(1.6*lo)*Math.min(1,t/.002)*Math.min(1,(n-i)/(SR*.01))}
   return norm(x,.3)}
+ if(kind=='piano'){ // partiels légèrement étirés, les aigus s'éteignent d'abord
+  const n=Math.floor(beat*.9*SR),x=new Float32Array(n);
+  for(let k=1;k<=9;k++){const fk=f*k*Math.sqrt(1+.0006*k*k);if(fk>14000)break;for(let i=0;i<n;i++){const t=i/SR;x[i]+=Math.sin(T2*fk*t)*Math.exp(-t*(4+2.6*k))/k**.85}}
+  for(let i=0;i<n;i++)x[i]=(x[i]+.25*rnd()*Math.exp(-i/SR/.004))*Math.min(1,i/60)*Math.min(1,(n-i)/(SR*.02));
+  return norm(x,.4)}
+ if(kind=='blip')return norm(saws([f,f*2.003],beat*.24,{env:t=>Math.exp(-t/.05),lp:t=>700+6000*Math.exp(-t/.02),drive:3,bend:t=>1+.9*Math.exp(-t/.012)}),.3);
+ if(kind=='dark')return norm(saws([f,f*1.0595,f*2.01,f*2.996,f*.5],beat*6,{env:t=>Math.min(1,t/.04)*Math.exp(-t/1.1),lp:t=>500+1500*Math.min(1,t/.8),drive:2.2}),.36);
  if(kind=='stab')return norm(saws([f,f*1.189,f*1.498,f*2.004],.3,{env:t=>Math.exp(-t/.09),lp:t=>400+1500*Math.exp(-t/.05)}),.34);
  if(kind=='jump')return norm(saws([f,f*1.008,f*2.003],beat*.5,{env:t=>Math.exp(-t/.13),lp:t=>900+5000*Math.exp(-t/.07),drive:1.5}),.36);
  if(kind=='hoover')return norm(saws([f,f*1.013,f*.988,f/2,f*2.01],beat*1.45,{env:t=>Math.exp(-t/.7),lp:()=>4300,drive:1.8,bend:t=>2**((-7*Math.exp(-t/.045)+.35*Math.sin(T2*6*t))/12)}),.36);
@@ -300,13 +330,13 @@ function lead(kind,m,beat){const f=hz(m);
  return norm(saws([f,f*1.006,f*.994,f*1.012,f*.988,f*2.006,f*1.994],beat*.72,{env:t=>Math.exp(-t/.5),lp:()=>8500}),.4)}
 function hat(){const n=SR*.09|0,x=new Float32Array(n);let p=0,h=0;for(let i=0;i<n;i++){const w=rnd();h=.72*(h+w-p);p=w;x[i]=h*Math.exp(-i/SR/.03)}return norm(x,.24)}
 function clap(){const n=SR*.18|0,x=new Float32Array(n);let lo=0,bp=0;for(let i=0;i<n;i++){const t=i/SR,q=.2,e=t<.03?Math.exp(-(t%.01)/.004):Math.exp(-(t-.03)/.05);lo+=q*bp;bp+=q*(rnd()*e-lo-.6*bp);x[i]=bp}return norm(x,.36)}
-// mélodies : 64 pas, une note par pas, notée par sa ligne (0 à 12) dans la gamme mineure du style ; ligne 3 = tonique
-const TON={techno:43,jump:69,hard:69,gabber:56,french:69,zaag:68},SC=[0,2,3,5,7,8,10],md=(a,b)=>((a%b)+b)%b;
-const note=(g,w)=>TON[g]+12*Math.floor((w-3)/7)+SC[md(w-3,7)];
-const orig=g=>{const m=Array(64).fill(-1);for(const [q,n] of G[g].mel)for(let w=0;w<13;w++)if(note(g,w)==n)m[q]=w;return m};
+// mélodies : 64 pas, une note par pas, notée par sa ligne (0 à 12) dans la gamme du style (mineure, majeure pour le happycore) ; ligne 3 = tonique
+const TON={techno:43,jump:69,hard:69,happy:72,tek:67,gabber:56,french:69,zaag:68,terror:44},SC=[0,2,3,5,7,8,10],MJ=[0,2,4,5,7,9,11],sc=g=>g=='happy'?MJ:SC,md=(a,b)=>((a%b)+b)%b;
+const note=(g,w)=>TON[g]+12*Math.floor((w-3)/7)+sc(g)[md(w-3,7)];
+const orig=g=>{if(G[g].rows)return[...G[g].rows].map(c=>c=='.'?-1:parseInt(c,13));const m=Array(64).fill(-1);for(const [q,n] of G[g].mel)for(let w=0;w<13;w++)if(note(g,w)==n)m[q]=w;return m};
 // lignes de l'accord joué par le kick dans cette mesure
-const chord=(g,bar)=>{const d=SC.indexOf(md(Math.round(69+12*Math.log2(G[g].roots[bar]/440))-TON[g],12));return Array.from({length:13},(_,w)=>w).filter(w=>[0,2,4].includes(md(w-3-d,7)))};
-const RY={jump:['0 3 6 8 11 14','0 3 6 10 14','0 2 6 8 10 14','0 3 8 11 14'],hard:['0 3 6 8 11 14','0 3 6 8 10 12 14','0 4 6 8 12 14','0 3 6 8 12'],french:['0 4 6 8 12 14','0 2 4 8 10 12','0 4 8 10 12 14','0 3 6 8 12 14'],gabber:['0 6 8 14','0 3 6 12','0 6 12 14','0 4 6 8 14'],zaag:['12 14','8 11 14','4 12 14','6 8 14']};
+const chord=(g,bar)=>{const d=sc(g).indexOf(md(Math.round(69+12*Math.log2(G[g].roots[bar]/440))-TON[g],12));return Array.from({length:13},(_,w)=>w).filter(w=>[0,2,4].includes(md(w-3-d,7)))};
+const RY={happy:['0 3 6 8 11 14','0 3 6 8 10 12 14','0 2 4 6 8 11 14','0 3 6 8 12 14'],tek:['0 3 6 10 12','0 3 6 9 12 14','3 6 10 11 14','0 5 8 11 14'],terror:['0 8','0 6 8','4 12','0 12'],jump:['0 3 6 8 11 14','0 3 6 10 14','0 2 6 8 10 14','0 3 8 11 14'],hard:['0 3 6 8 11 14','0 3 6 8 10 12 14','0 4 6 8 12 14','0 3 6 8 12'],french:['0 4 6 8 12 14','0 2 4 8 10 12','0 4 8 10 12 14','0 3 6 8 12 14'],gabber:['0 6 8 14','0 3 6 12','0 6 12 14','0 4 6 8 14'],zaag:['12 14','8 11 14','4 12 14','6 8 14']};
 // hasard cadré : un motif, sa reprise sur chaque accord, une fin qui ramène au début
 function randMel(g,R=Math.random){
  const pick=a=>a[Math.floor(R()*a.length)],m=Array(64).fill(-1);
@@ -316,7 +346,7 @@ function randMel(g,R=Math.random){
   return m.map((_,i)=>two[i%32])}
  const near=(L,x)=>L.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);
  const ry=pick(RY[g]).split(' ').map(Number),end=pick(RY[g].filter(q=>q!=ry.join(' '))).split(' ').map(Number);
- const calm=g=='gabber'||g=='zaag',top=calm?9:g=='french'?11:10;
+ const calm=['gabber','zaag','terror'].includes(g),top=calm?9:g=='french'?11:10;
  const line=(steps,start)=>{let x=start,dir=R()<.6?1:-1;return steps.map((q,i)=>{if(i){if(R()<.3)dir=-dir;x+=R()<(calm?.5:.22)?0:dir*pick([1,1,2,2,3]);if(x>top){x=top-1;dir=-1}if(x<1){x=2;dir=1}}return x})};
  const s0=pick(calm?[3,5]:[3,5,7]),A=line(ry,s0),B=line(end,pick([5,7,8]));
  for(let bar=0;bar<4;bar++){const st=bar==3?end:ry,ln=bar==3?B:A,ch=chord(g,bar);let prev=null;
@@ -340,7 +370,7 @@ function unpack(t){ // renvoie un état propre, ou null ; rien du code n'est rep
   const d=JSON.parse(new TextDecoder().decode(new Uint8Array(q)));
   if(!ID.includes(d.g)||!/^[0-9a-c.]{64}$/.test(d.m)||d.p.length!=6||!d.p.every(Number.isFinite)||d.s.length!=4||!d.s.every(Number.isInteger))return null;
   const p={},pat={},mute={},f=/^[0-3]{8}$/.test(d.f)?[...d.f].map(Number):Array(8).fill(0),fe=[1,2,4].includes(d.e)?d.e:2;
-  PKS.forEach((k,i)=>p[k]=Math.round(Math.min(k=='bpm'?230:100,Math.max(k=='bpm'?110:0,d.p[i]))));
+  PKS.forEach((k,i)=>p[k]=Math.round(Math.min(k=='bpm'?270:100,Math.max(k=='bpm'?110:0,d.p[i]))));
   RW.forEach((r,i)=>pat[r]=Array.from({length:16},(_,n)=>n).filter(n=>d.s[i]>>n&1));
   for(const k of MU)if(d.x.includes(k))mute[k]=true;
   return{g:d.g,v:d.g=='hard'&&d.v?1:0,fx:f,fe,p,pat,mute,mel:[...d.m].map(c=>c=='.'?-1:parseInt(c,13))}
@@ -362,7 +392,7 @@ let bar=0,past=[];
 let ac,out,leadBus,volN,dly,cache={},timer,step=0,nextT=0,queue=[],lastK,ks=[],char;
 const beat=()=>60/S.p.bpm;
 // retard du contretemps : de 1/2 temps (0 %) à 3/4 de temps (100 %) ; 67 % tombe sur le triolet
-const acc=(s,k)=>s%4==1&&k=='bass'?.5:s%4!=2&&k=='hat'?.45:1; // accents
+const acc=(s,k)=>s%4==1&&k=='bass'?.5:s%4!=2&&k=='hat'?.45:k=='clap'&&s%4?.4:1; // accents
 const lag=s=>s%4==2?S.p.late/400*beat():0;
 function setChar(){ // le caractère caché du kick glisse avec les réglages
  const w=near(S.p,true),base=G[S.g].h,k=Math.min(1,1.6*(1-w[S.g]));char={};
@@ -380,6 +410,8 @@ function initAudio(){
 }
 function setVol(){if(volN)volN.gain.value=(($('vol').value/100)**2)*1.1}
 function hit(b,t,gain,dest){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=gain;s.connect(g);g.connect(dest||out);s.start(t);return g}
+// le piano joue des accords : la note et deux notes de la gamme en dessous
+const voices=w=>(G[S.g].lead=='piano'?[w,w-2,w-4]:[w]).map(v=>note(S.g,v));
 function sched(){
  while(nextT<ac.currentTime+.13){
   const s16=step%16,bar=Math.floor(step/16)%4;
@@ -397,8 +429,8 @@ function sched(){
    leadBus.gain.cancelScheduledValues(u);leadBus.gain.setValueAtTime(.35,u);leadBus.gain.linearRampToValueAtTime(1,u+b*.45)}
   if(P.bass.includes(s16)&&!fx&&!m.bass&&S.p.bass>3){const k=bk();const v=S.p.bass/100*acc(s16,'bass'),o=lag(s16),g=hit(buf('b'+k+root,()=>bass(k,root,b)),t+o,v);if(o){const e=t+b/2;g.gain.setValueAtTime(v,e-.012);g.gain.linearRampToValueAtTime(0,e)}}
   if(P.hat.includes(s16)&&!m.hat)hit(buf('h',hat),t+lag(s16),acc(s16,'hat'));
-  if(P.clap.includes(s16)&&!m.clap)hit(buf('c',clap),t,1);
-  const w=S.mel[step%64];if(!m.mel&&w>=0){const n=note(S.g,w);hit(buf('l'+D.lead+n,()=>lead(D.lead,n,b)),t+(S.p.late&&step%4==3?(S.mel[step%64-1]>=0?lag(2)/2:lag(2)-sp):lag(step)),1,leadBus)}
+  if(P.clap.includes(s16)&&!m.clap)hit(buf('c',clap),t,acc(s16,'clap'));
+  const w=S.mel[step%64];if(!m.mel&&w>=0)for(const n of voices(w)){hit(buf('l'+D.lead+n,()=>lead(D.lead,n,b)),t+(S.p.late&&step%4==3?(S.mel[step%64-1]>=0?lag(2)/2:lag(2)-sp):lag(step)),D.lead=='piano'?.55:1,leadBus)}
   queue.push({t,s:step,k:hits.length>0});nextT+=sp;step++}
 }
 function start(){initAudio();ac.resume();if(!S.on){S.on=true;step=0;queue=[];lastK=null;nextT=ac.currentTime+.08;timer=setInterval(sched,30);requestAnimationFrame(frame)}ui()}
@@ -415,7 +447,7 @@ function load(g,fromDuel,quiz){
  S.mel=!fromDuel&&!quiz&&S.mels[g]||orig(g);past=[];S.pat=pats(g);S.fx=S.v?Array(8).fill(0):[...(G[g].fx||Array(8).fill(0))];S.fe=2;changed();ui();wave()}
 
 /* ---------- dessin ---------- */
-const SK={techno:{top:'#161616',leg:'#2d2d2d',shoe:'#fff',skin:'#8d5a3c',st:'#161616'},jump:{top:'#1c4fd8',leg:'#fff',shoe:'#161616',skin:'#f0bd97',st:'#1c4fd8'},hard:{top:'#161616',leg:'#20407a',shoe:'#fff',skin:'#c98d63',st:'#20407a'},gabber:{top:'#19736f',leg:'#19736f',shoe:'#fff',skin:'#f3c6a5',st:'#fff'},french:{top:'#fff',leg:'#161616',shoe:'#e23b2e',skin:'#d79c72',st:'#e23b2e'},zaag:{top:'#b3261e',leg:'#20407a',shoe:'#c98a2b',skin:'#e8b48f',st:'#20407a'}};
+const SK={techno:{top:'#161616',leg:'#2d2d2d',shoe:'#fff',skin:'#8d5a3c',st:'#161616'},jump:{top:'#1c4fd8',leg:'#fff',shoe:'#161616',skin:'#f0bd97',st:'#1c4fd8'},hard:{top:'#161616',leg:'#20407a',shoe:'#fff',skin:'#c98d63',st:'#20407a'},gabber:{top:'#19736f',leg:'#19736f',shoe:'#fff',skin:'#f3c6a5',st:'#fff'},french:{top:'#fff',leg:'#161616',shoe:'#e23b2e',skin:'#d79c72',st:'#e23b2e'},zaag:{top:'#b3261e',leg:'#20407a',shoe:'#c98a2b',skin:'#e8b48f',st:'#20407a'},happy:{top:'#ff5fa8',leg:'#ffd21f',shoe:'#fff',skin:'#f0bd97',st:'#ff5fa8'},tek:{top:'#5b5a2e',leg:'#2d2d2d',shoe:'#8a5a2b',skin:'#d8a078',st:'#2d2d2d'},terror:{top:'#161616',leg:'#3a3a3a',shoe:'#161616',skin:'#e9e4d8',st:'#b3261e'}};
 // [buste, saut, bras G haut/bas, bras D haut/bas, jambe G cuisse/tibia, jambe D cuisse/tibia] en degrés, un par demi-temps
 const MV={
  techno:[[5,0,-30,50,28,105,-16,-14,14,8],[2,0,-22,70,34,120,-24,8,24,-6],[-4,0,-40,35,18,95,-10,-16,18,16],[0,0,-32,60,26,112,-24,8,24,-6]],
@@ -423,12 +455,18 @@ const MV={
  hard:[[-4,0,-50,30,150,178,-24,-20,24,20],[4,10,-40,60,120,165,-20,-24,62,-6],[4,0,-150,-178,50,-30,-24,-20,24,20],[-4,10,-120,-165,40,-60,-62,6,20,24]],
  gabber:[[10,2,-45,50,50,140,-14,-40,48,6],[4,9,-30,70,30,110,8,-18,18,-22],[-6,2,-60,20,20,95,46,4,-16,-42],[4,9,-30,70,30,110,18,-22,8,-18]],
  french:[[12,4,-60,40,70,160,-16,-48,72,-6],[2,18,-90,-20,95,150,10,-40,30,-40],[-10,4,-75,-165,55,130,70,-8,-18,-50],[2,18,-95,-150,90,20,30,-40,10,-40]],
+ happy:[[0,2,-140,-165,140,165,-14,-10,14,10],[0,26,-155,-150,155,150,-30,10,30,-10],[0,2,-120,-175,120,175,-10,-14,20,8],[0,26,-155,-150,155,150,-40,20,40,-20]],
+ tek:[[14,0,-20,30,20,60,-16,-20,26,6],[8,8,-26,40,26,75,-12,-18,66,2],[14,0,-20,30,20,60,-16,-20,26,6],[10,6,-14,24,14,50,-8,-26,48,-14]],
+ terror:[[34,0,-10,40,50,20,-34,-24,40,8],[2,10,-60,20,95,150,-20,-34,34,-20],[34,0,-10,40,50,20,-34,-24,40,8],[-8,10,-80,-130,60,110,-30,-20,24,-10]],
  zaag:[[14,2,20,80,40,105,-26,-22,34,10],[20,12,30,95,55,125,-10,-44,40,-20],[10,2,10,60,30,85,-34,-10,26,22],[20,12,30,95,55,125,-40,-20,20,-34]]};
 const HEAD={techno:'<path d="M-24-4a24 24 0 0 1 48 0l-4-7h-40z" fill="#161616"/><path d="M-6-5h32v10h-13l-3-5-3 5h-13z" fill="#161616"/>',
  jump:'<path d="M-26 0l-6-16 11 3-2-17 13 9 5-15 9 13 12-10 1 15 10 1-9 9-30-4z" fill="#8a4b12"/><path d="M6-2v7M17-2v7" stroke="#161616" stroke-width="4"/>',
  hard:'<path d="M-25-3a25 25 0 0 1 49-5h17l2 7h-45z" fill="#fff"/><path d="M6 3v6M17 3v6" stroke="#161616" stroke-width="4"/>',
  gabber:'<path d="M4-8l9 3M22-8l-6 3" stroke="#161616" stroke-width="4"/><path d="M8 0v6M18 0v6" stroke="#161616" stroke-width="4"/><path d="M6 14h13" stroke="#161616" stroke-width="4"/>',
  french:'<path d="M-20-10l5-17h28l6 17 14 10h-66z" fill="#e23b2e"/><path d="M7 3v6M18 3v6" stroke="#161616" stroke-width="4"/>',
+ happy:'<circle cx="-20" cy="-20" r="11" fill="#5a2c14"/><circle cx="16" cy="-24" r="11" fill="#5a2c14"/><path d="M-25-2a25 25 0 0 1 49-6l-20-6-14 10z" fill="#5a2c14"/><path d="M6 0q3-6 6 0M16 0q3-6 6 0" fill="none" stroke="#161616" stroke-width="3"/><path d="M5 8q8 10 15 0z" fill="#fff"/>',
+ tek:'<path d="M-22-6l-10 34M-17 0l-6 36M-11 2l-3 32M-2-22l-22 14" stroke="#4a2f1a" stroke-width="8"/><path d="M-24-4a24 24 0 0 1 46-6z" fill="#4a2f1a"/><path d="M8-2v6M18-2v6" stroke="#161616" stroke-width="4"/>',
+ terror:'<path d="M-29 24q-6-54 30-54 22 0 26 18l-14 0q-16 2-14 36z" fill="#161616"/><circle cx="9" cy="0" r="5" fill="#161616"/><circle cx="20" cy="0" r="4" fill="#161616"/><path d="M6 13h15M10 10v6M15 10v6" stroke="#161616" stroke-width="2.5"/>',
  zaag:'<path d="M-20 2a22 24 0 0 0 42 6v8a21 18 0 0 1-38 4z" fill="#6b3a1c"/><path d="M-4-26a26 26 0 0 0-6 26" stroke="#161616" stroke-width="6"/><circle cx="-6" cy="2" r="11" fill="#ffd21f"/><path d="M8-5v6M18-5v6" stroke="#161616" stroke-width="4"/>'};
 const spk=x=>`<g transform="translate(${x} 96)"><path d="M0 0h92v244h-92z" fill="#171717"/><path d="M80 0h12v244h-12z" fill="#000"/><circle cx="42" cy="46" r="26" fill="#3a3a38"/><circle cx="42" cy="46" r="10" fill="#171717"/><g class="cone" transform="translate(42 160)"><circle r="36" fill="#4a4a47"/><circle r="27" fill="#2a2a28"/><circle r="12" fill="var(--g)"/></g></g>`;
 $('dance').innerHTML=spk(4)+spk(324)+'<path d="M0 340h420v20h-420z" fill="#171717"/><g id="body" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>';
@@ -478,10 +516,12 @@ $('seq').innerHTML=Object.keys(ROW).map(r=>`<div class="row"><button data-m="${r
 const DU=[{ids:['jump','hard'],v:1,t:'Jumpstyle ou hardstyle des débuts ?',x:'Les plus proches cousins : même kick court, même tempo ou presque. Écoute où tombe la basse. En retard, collée au kick suivant (« ta-poom »), c\'est du jumpstyle. Pile au milieu et qui enfle comme un son à l\'envers, c\'est la reverse bass du hardstyle.'},
  {ids:['hard','gabber'],t:'Hardstyle ou gabber ?',x:'Deux gros kicks saturés. Celui du hardstyle change de note et accompagne une mélodie. Celui du gabber tape toujours pareil, et il est encore plus écrasé.'},
  {ids:['gabber','french'],t:'Gabber ou frenchcore ?',x:'Écoute entre les kicks. En gabber, rien : la queue du kick remplit tout. En frenchcore, une basse saturée répond à chaque coup, et ça galope.'},
- {ids:['gabber','zaag'],t:'Gabber ou zaag ?',x:'Les deux saturent à fond, mais pas la même matière. Le gabber écrase un kick rond : ça cogne. Le zaag part d\'une dent de scie : ça grince et ça tranche dans les aigus, comme du métal qu\'on découpe.'}];
+ {ids:['gabber','zaag'],t:'Gabber ou zaag ?',x:'Les deux saturent à fond, mais pas la même matière. Le gabber écrase un kick rond : ça cogne. Le zaag part d\'une dent de scie : ça grince et ça tranche dans les aigus, comme du métal qu\'on découpe.'},
+ {ids:['techno','tek'],t:'Techno ou hardtek ?',x:'Kicks peu saturés dans les deux cas. En techno, la basse gronde sans arrêt et le tout glisse. En hardtek, le kick est plus court et la basse rebondit en deux petits coups nets. En vrai, le hardtek joue aussi nettement plus vite.'},
+ {ids:['gabber','terror'],t:'Gabber ou terrorcore ?',x:'D\'abord une affaire de vitesse : autour de 175 BPM contre 200 et plus. Au même tempo, comme ici, écoute la matière : le gabber cogne et laisse un souffle entre les coups, le terrorcore broie tout et ne respire pas.'}];
 $('duels').innerHTML=DU.map((d,i)=>`<article><h3>${d.t}</h3><p>${d.x}</p><button data-d="${i}">Lancer le duel</button></article>`).join('');
 $('ans').innerHTML=ID.map(g=>`<button data-a="${g}" disabled>${G[g].n}</button>`).join('');
-$('rows').innerHTML=ID.map(g=>{const d=G[g],x=v=>(v-110)/120*100;return`<article><div><h3 style="color:${d.c}">${d.n}</h3><button data-l="${g}" style="margin-top:10px">Écouter</button></div><div><div class="ono">${d.ono}</div><small>${d.from}</small></div><div><div class="rng"><i style="left:${x(d.r[0])}%;width:${x(d.r[1])-x(d.r[0])}%;background:${d.c}"></i></div><div class="rl"><span>110</span><b style="color:#fff">${d.r[0]} à ${d.r[1]}${g=='french'?' et plus':''} BPM</b><span>230</span></div></div></article>`}).join('');
+$('rows').innerHTML=ID.map(g=>{const d=G[g],x=v=>(v-110)/160*100;return`<article><div><h3 style="color:${d.c}">${d.n}</h3><button data-l="${g}" style="margin-top:10px">Écouter</button></div><div><div class="ono">${d.ono}</div><small>${d.from}</small></div><div><div class="rng"><i style="left:${x(d.r[0])}%;width:${x(d.r[1])-x(d.r[0])}%;background:${d.c}"></i></div><div class="rl"><span>110</span><b style="color:#fff">${d.r[0]} à ${d.r[1]}${g=='french'||g=='terror'?' et plus':''} BPM</b><span>270</span></div></div></article>`}).join('');
 
 const NN=['Do','Do♯','Ré','Ré♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
 $('bars').innerHTML=[0,1,2,3].map(i=>`<button data-b="${i}">Mesure ${i+1}<svg viewBox="0 0 16 13" preserveAspectRatio="none" aria-hidden="true"></svg></button>`).join('');
@@ -496,7 +536,7 @@ function roll(){
  $('undo').disabled=!past.length;$('keep').checked=S.keep}
 const save=()=>{past.push([...S.mel]);if(past.length>60)past.shift()};
 function setMel(m){S.duel=null;S.mel=m;S.mels[S.g]=m;delete S.mute.mel;ui()}
-function hear(w){if(S.on)return;initAudio();ac.resume();const n=note(S.g,w),k=G[S.g].lead;hit(buf('l'+k+n,()=>lead(k,n,beat())),ac.currentTime+.02,1,leadBus)}
+function hear(w){if(S.on)return;initAudio();ac.resume();const k=G[S.g].lead;for(const n of voices(w))hit(buf('l'+k+n,()=>lead(k,n,beat())),ac.currentTime+.02,k=='piano'?.55:1,leadBus)}
 function put(c,w,erase){const i=bar*16+c,v=erase?-1:w;if(S.mel[i]===v||(erase&&S.mel[i]!=w))return;const m=[...S.mel];m[i]=v;setMel(m);if(!erase)hear(w)}
 let drag=null;
 $('roll').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||e.button)return;save();drag={erase:b.classList.contains('on')};b.releasePointerCapture?.(e.pointerId);put(+b.dataset.c,+b.dataset.w,drag.erase)});
@@ -557,7 +597,7 @@ $('vol').oninput=setVol;
 $('fe').onchange=e=>{S.fe=+e.target.value};
 $('lock').onchange=e=>{S.lock=e.target.checked;S.p.bpm=S.lock?LOCK:(S.v?VAR:G[S.g]).p.bpm;changed();ui()};
 for(const k of PK)$(k).oninput=e=>{S.duel=null;S.p[k]=+e.target.value;if(k=='bpm')S.lock=false;changed();ui()};
-addEventListener('keydown',e=>{if(e.target.closest?.('textarea')||e.target.closest?.('button,input')&&e.key==' '||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==' '){e.preventDefault();S.on?stop():start()}else if(e.key>='1'&&e.key<='6'&&!S.secret)pick(ID[e.key-1])});
+addEventListener('keydown',e=>{if(e.target.closest?.('textarea')||e.target.closest?.('button,input')&&e.key==' '||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==' '){e.preventDefault();S.on?stop():start()}else if(e.key>='1'&&e.key<='9'&&!S.secret)pick(ID[e.key-1])});
 
 /* ---------- blind test ---------- */
 let prev;

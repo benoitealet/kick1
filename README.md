@@ -1,8 +1,8 @@
 # Dis-moi ton kick
 
-Une petite appli web pour entendre et expliquer les différences entre techno, jumpstyle, hardstyle, gabber, frenchcore et zaag.
+Une petite appli web pour entendre et expliquer les différences entre techno, jumpstyle, hardstyle, happy hardcore, hardtek, gabber, frenchcore, zaag et terrorcore.
 
-- Six styles à écouter, avec passage de l'un à l'autre sans couper le son
+- Neuf styles à écouter, avec passage de l'un à l'autre sans couper le son
 - Réglages du kick : tempo, saturation, longueur, basse, retard du contretemps, dents de scie
 - Séquenceur 16 pas, octave et rafales sur le kick
 - Éditeur de mélodie, avec tirage au hasard
